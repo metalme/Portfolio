@@ -1,6 +1,7 @@
 (() => {
   const THEME_KEY = "portfolio-theme";
   const LANG_KEY = "portfolio-lang";
+  const SIDEBAR_KEY = "portfolio-sidebar";
 
   // ================= I18N (ES / EN) =================
   const TRANSLATIONS_EN = {
@@ -404,6 +405,133 @@
       localStorage.setItem(THEME_KEY, nextTheme);
     });
   });
+
+  // ================= SIDEBAR COLLAPSIBLE & HOVER REVEAL =================
+  const mainSidebar = document.getElementById("mainSidebar");
+  const sidebarHoverTrigger = document.getElementById("sidebarHoverTrigger");
+  const sidebarEdgeZone = document.getElementById("sidebarEdgeZone");
+  const sidebarPinBtn = document.getElementById("sidebarPinBtn");
+
+  let hoverCloseTimer = null;
+  let suppressHoverUntilLeave = false;
+
+  function updateSidebarButtonLabels() {
+    const collapsed = document.body.classList.contains("sidebar-collapsed");
+    const en = currentLang === "en";
+    if (sidebarPinBtn) {
+      sidebarPinBtn.textContent = collapsed ? "📌" : "‹";
+      const label = collapsed
+        ? en
+          ? "Pin sidebar open"
+          : "Fijar menú lateral"
+        : en
+          ? "Hide sidebar (hover mode)"
+          : "Ocultar menú lateral (modo hover)";
+      sidebarPinBtn.setAttribute("aria-label", label);
+      sidebarPinBtn.setAttribute("title", label);
+      sidebarPinBtn.setAttribute("aria-pressed", String(!collapsed));
+    }
+    if (sidebarHoverTrigger) {
+      const tLabel = en
+        ? "Hover to open menu · Click to pin"
+        : "Pasa el cursor para abrir el menú · Clic para fijar";
+      sidebarHoverTrigger.setAttribute("aria-label", tLabel);
+      sidebarHoverTrigger.setAttribute("title", tLabel);
+    }
+  }
+
+  function setSidebarCollapsed(collapsed, save = true) {
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    if (!collapsed) {
+      document.body.classList.remove("sidebar-hover-open");
+    }
+    if (save) {
+      localStorage.setItem(SIDEBAR_KEY, collapsed ? "collapsed" : "expanded");
+    }
+    updateSidebarButtonLabels();
+  }
+
+  if (mainSidebar && sidebarHoverTrigger) {
+    // Por defecto inicia oculto en modo hover para mantener la pantalla limpia y despejada
+    const savedSidebar = localStorage.getItem(SIDEBAR_KEY);
+    setSidebarCollapsed(savedSidebar !== "expanded", false);
+
+    function openHoverSidebar() {
+      if (suppressHoverUntilLeave || !document.body.classList.contains("sidebar-collapsed")) return;
+      clearTimeout(hoverCloseTimer);
+      document.body.classList.add("sidebar-hover-open");
+    }
+
+    function scheduleCloseHoverSidebar() {
+      clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = setTimeout(() => {
+        document.body.classList.remove("sidebar-hover-open");
+      }, 240);
+    }
+
+    sidebarHoverTrigger.addEventListener("mouseenter", openHoverSidebar);
+    sidebarHoverTrigger.addEventListener("focus", openHoverSidebar);
+    sidebarEdgeZone?.addEventListener("mouseenter", openHoverSidebar);
+    mainSidebar.addEventListener("mouseenter", () => {
+      clearTimeout(hoverCloseTimer);
+    });
+    mainSidebar.addEventListener("mouseleave", () => {
+      suppressHoverUntilLeave = false;
+      scheduleCloseHoverSidebar();
+    });
+
+    // Garantiza que al alejar el cursor del sidebar siempre se cierre suavemente sin quedarse abierto
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        if (suppressHoverUntilLeave && e.clientX > 175) {
+          suppressHoverUntilLeave = false;
+        }
+        if (!document.body.classList.contains("sidebar-hover-open")) return;
+        if (e.clientX > 175) {
+          scheduleCloseHoverSidebar();
+        } else {
+          clearTimeout(hoverCloseTimer);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", () => {
+      suppressHoverUntilLeave = false;
+      if (document.body.classList.contains("sidebar-hover-open")) {
+        scheduleCloseHoverSidebar();
+      }
+    });
+
+    // Clic en el botón flotante fija el sidebar abierto
+    sidebarHoverTrigger.addEventListener("click", () => {
+      setSidebarCollapsed(false, true);
+    });
+
+    // Clic en el botón interno alterna entre fijado y oculto (modo hover)
+    sidebarPinBtn?.addEventListener("click", () => {
+      const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+      if (isCollapsed) {
+        setSidebarCollapsed(false, true);
+      } else {
+        suppressHoverUntilLeave = true;
+        document.body.classList.remove("sidebar-hover-open");
+        setSidebarCollapsed(true, true);
+      }
+    });
+
+    // Al hacer clic en un enlace en modo hover, ocultar suavemente para ver el contenido sin estorbo
+    mainSidebar.querySelectorAll(".side-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (document.body.classList.contains("sidebar-collapsed")) {
+          document.body.classList.remove("sidebar-hover-open");
+        }
+      });
+    });
+
+    langChangeListeners.push(updateSidebarButtonLabels);
+  }
 
   // ================= SCROLL PROGRESS & ACTIVE NAV =================
   const progressBar = document.getElementById("scrollProgressBar");
@@ -1175,6 +1303,17 @@
           tag: "#contacto",
           keywords: "contact contacto email correo formulario mensaje",
           run: () => navigateTo(`${homePrefix}#contacto`),
+        },
+        {
+          group: actGroup,
+          title: en ? "Toggle Sidebar (Hide / Pin)" : "Ocultar / Fijar menú lateral",
+          sub: en ? "Switch between hover auto-hide and pinned menu" : "Alternar entre modo hover y menú fijo",
+          tag: "Menu",
+          keywords: "sidebar menu lateral ocultar mostrar fijar hover hide pin",
+          run: () => {
+            const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+            setSidebarCollapsed(!isCollapsed, true);
+          },
         },
         {
           group: actGroup,

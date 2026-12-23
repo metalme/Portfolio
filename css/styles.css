@@ -155,6 +155,11 @@ p {
   z-index: 40;
   background: transparent;
   pointer-events: none;
+  transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.sidebar-collapsed .scroll-progress {
+  left: 0;
 }
 
 .scroll-progress-bar {
@@ -193,21 +198,162 @@ p {
   top: 0;
   bottom: 0;
   left: 0;
-  z-index: 25;
+  z-index: 45;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   width: var(--sidebar-width);
   padding: 24px 0 20px;
   border-right: 1px solid var(--border);
   background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   overflow-y: auto;
   scrollbar-width: none;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 200ms ease;
 }
 
 .sidebar::-webkit-scrollbar {
   display: none;
+}
+
+/* Botón interno para fijar/ocultar sidebar */
+.sidebar-pin-btn {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.sidebar-pin-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue-bright);
+  background: var(--blue-soft-strong);
+  transform: scale(1.06);
+}
+
+/* Botón flotante tipo hover (visible cuando el sidebar está oculto en escritorio) */
+.sidebar-hover-trigger {
+  position: fixed;
+  top: 22px;
+  left: 22px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-14px);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body.light-mode .sidebar-hover-trigger {
+  box-shadow: 0 10px 26px rgba(24, 62, 118, 0.1);
+}
+
+.sidebar-hover-trigger:hover {
+  border-color: var(--blue);
+  box-shadow: 0 14px 36px rgba(8, 124, 255, 0.28);
+}
+
+.sidebar-hover-brand {
+  display: inline-flex;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.1em;
+  line-height: 1;
+}
+
+.sidebar-hover-brand span:last-child {
+  color: var(--blue);
+  transform: translateX(0.1em);
+}
+
+.sidebar-hover-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+}
+
+.sidebar-hover-trigger .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--blue-bright);
+}
+
+body.light-mode .sidebar-hover-trigger .icon {
+  color: var(--blue);
+}
+
+/* Zona sensible en el borde izquierdo para abrir al pasar el cursor */
+.sidebar-edge-zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  z-index: 41;
+  display: none;
+}
+
+/* Estado oculto en escritorio */
+@media (min-width: 861px) {
+  body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+  }
+
+  body.sidebar-collapsed .main-content {
+    margin-left: 0;
+  }
+
+  body.sidebar-collapsed .sidebar-hover-trigger {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  body.sidebar-collapsed .sidebar-edge-zone {
+    display: block;
+  }
+
+  /* Al hacer hover sobre el botón o el borde izquierdo: el sidebar aparece suavemente */
+  body.sidebar-collapsed.sidebar-hover-open .sidebar {
+    transform: translateX(0);
+    background: var(--panel-strong);
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.55);
+  }
+
+  body.light-mode.sidebar-collapsed.sidebar-hover-open .sidebar {
+    box-shadow: 14px 0 42px rgba(24, 62, 118, 0.16);
+  }
+
+  body.sidebar-collapsed.sidebar-hover-open .sidebar-hover-trigger {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-10px);
+  }
 }
 
 .brand {
@@ -487,6 +633,7 @@ body.light-mode .lang-toggle .lang-opt.is-active {
   min-height: 100vh;
   margin-left: var(--sidebar-width);
   overflow-x: clip;
+  transition: margin-left 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .top-actions {
@@ -3173,7 +3320,10 @@ body.light-mode .work-tag {
 
   .brand,
   .brand-dot,
-  .theme-control {
+  .theme-control,
+  .sidebar-pin-btn,
+  .sidebar-hover-trigger,
+  .sidebar-edge-zone {
     display: none;
   }
 
