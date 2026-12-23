@@ -5,12 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portafolio web de Brayan Alexander Rincón Martínez, desarrollador de software en formación."
+      content="Portafolio web de Brayan Alexander Rincón Martínez, Desarrollador de Software en formación (SENA) y Aprendiz de Desarrollo de Plataformas en Cartagena, Colombia."
     />
+    <meta property="og:title" content="Brayan Alexander Rincón Martínez | Portafolio" />
+    <meta
+      property="og:description"
+      content="Desarrollador de Software en formación especializado en desarrollo web full-stack, bases de datos relacionales, soporte TI y resolución de problemas."
+    />
+    <meta property="og:type" content="website" />
     <title>Brayan Alexander Rincón Martínez | Portafolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020712'/%3E%3Ctext x='10' y='44' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='32' fill='%23ffffff'%3EB%3C/text%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='32' fill='%23087cff'%3ER%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
     <svg class="svg-sprite" aria-hidden="true" focusable="false">
       <symbol id="icon-home" viewBox="0 0 24 24">
         <path d="m3 11 9-8 9 8" />
@@ -101,17 +122,21 @@
         <path d="M9 18v-2c-3 1-4-1-5-3" />
         <path d="M15 18v-3c0-1-.3-1.8-1-2.3 3-.3 5-1.5 5-5.2 0-1.2-.4-2.2-1.1-3" />
       </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
     </svg>
 
     <div class="portfolio-shell">
-      <aside class="sidebar" aria-label="Navegacion del portafolio">
+      <aside class="sidebar" aria-label="Navegación del portafolio">
         <a class="brand" href="#inicio" aria-label="Inicio">
           <span>B</span><span>R</span>
         </a>
         <span class="brand-dot" aria-hidden="true"></span>
 
         <nav class="side-nav">
-          <a class="side-link is-active" href="#inicio">
+          <a class="side-link is-active" href="#inicio" aria-current="page">
             <svg class="icon"><use href="#icon-home" /></svg>
             <span>Inicio</span>
           </a>
@@ -131,11 +156,20 @@
             <svg class="icon"><use href="#icon-award" /></svg>
             <span>Certificaciones</span>
           </a>
+          <a class="side-link" href="#contacto">
+            <svg class="icon"><use href="#icon-send" /></svg>
+            <span>Contacto</span>
+          </a>
         </nav>
 
         <div class="theme-control" aria-label="Cambiar tema">
           <span aria-hidden="true">☾</span>
-          <button class="theme-toggle" type="button" aria-label="Cambiar tema">
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Cambiar entre modo oscuro y claro"
+            aria-pressed="false"
+          >
             <span></span>
           </button>
           <span aria-hidden="true">☼</span>
@@ -143,15 +177,46 @@
       </aside>
 
       <main class="main-content">
-        <header class="top-actions" aria-label="Enlaces rapidos">
-          <a class="social-link" href="https://github.com/metalme" target="_blank" rel="noreferrer" aria-label="GitHub">
+        <header class="top-actions" aria-label="Enlaces rápidos">
+          <button
+            class="mobile-theme-btn"
+            type="button"
+            aria-label="Cambiar entre modo oscuro y claro"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">☼</span>
+          </button>
+          <a
+            class="social-link"
+            href="https://github.com/metalme"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <svg class="icon"><use href="#icon-github" /></svg>
           </a>
-          <a class="social-link social-text" href="https://www.linkedin.com/in/brayan-rincon-tech" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
-          <a class="social-link" href="mailto:brayanrincon069@gmail.com" aria-label="Correo electrónico">
+          <a
+            class="social-link social-text"
+            href="https://www.linkedin.com/in/brayan-rincon-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            in
+          </a>
+          <a
+            class="social-link"
+            href="mailto:brayanrincon069@gmail.com"
+            aria-label="Correo electrónico"
+          >
             <svg class="icon"><use href="#icon-mail" /></svg>
           </a>
-          <a class="download-button" href="assets/documents/Brayan Alexander Rincon Martinez.pdf" download aria-label="Descargar CV">
+          <a
+            class="download-button"
+            href="assets/documents/Brayan Alexander Rincon Martinez.pdf"
+            download
+            aria-label="Descargar CV en PDF"
+          >
             <svg class="icon"><use href="#icon-download" /></svg>
             Descargar CV
           </a>
@@ -159,12 +224,19 @@
 
         <section class="hero-section" id="inicio">
           <div class="hero-copy">
-            <p class="role-pill">Desarrollador de Software en Formación</p>
+            <div class="hero-badges">
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                Prácticas activas • Cartagena, CO
+              </span>
+              <p class="role-pill">Software Developer in Training</p>
+            </div>
+
             <h1 aria-label="Brayan Alexander Rincón Martínez">
               <span class="name-line">Brayan Alexander</span>
               <span class="name-line name-line-accent">Rincón Martínez</span>
             </h1>
-            <div class="hero-divider"></div>
+            <div class="hero-divider" aria-hidden="true"></div>
 
             <div class="profile-summary">
               <div class="profile-icon" aria-hidden="true">
@@ -177,9 +249,9 @@
             </div>
 
             <p class="intro">
-              Apasionado por la tecnología y el desarrollo de software. Me
-              encuentro en constante aprendizaje para crear soluciones que
-              generen valor y marcar la diferencia.
+              Apasionado por la tecnología y el desarrollo de software. Combino
+              análisis técnico, bases de datos relacionales y desarrollo web para
+              construir soluciones claras, confiables y orientadas a generar valor real.
             </p>
 
             <div class="hero-actions">
@@ -187,23 +259,26 @@
                 Ver mis proyectos
                 <svg class="icon"><use href="#icon-arrow" /></svg>
               </a>
-              <a class="secondary-action" href="#experiencia">
-                Experiencias
+              <a class="secondary-action" href="pages/experiencias.html">
+                Explorar trayectoria
                 <svg class="icon"><use href="#icon-arrow" /></svg>
               </a>
             </div>
           </div>
 
           <div class="hero-visual" aria-label="Retrato de Brayan Alexander">
+            <div class="hero-glow" aria-hidden="true"></div>
             <div class="orbital-lines" aria-hidden="true"></div>
+            <div class="floating-badge floating-badge-left" aria-hidden="true">{}</div>
+            <div class="floating-badge floating-badge-right" aria-hidden="true">&lt;/&gt;</div>
             <img
               src="assets/img/brayan-hero.png"
-              alt="Brayan Alexander Rincón Martínez"
+              alt="Retrato de Brayan Alexander Rincón Martínez"
             />
           </div>
         </section>
 
-        <section class="skills-strip" aria-label="Habilidades destacadas">
+        <section class="skills-strip reveal" aria-label="Habilidades destacadas">
           <article class="skill-card">
             <div class="skill-icon">
               <svg class="icon"><use href="#icon-target" /></svg>
@@ -216,57 +291,95 @@
               <svg class="icon"><use href="#icon-users" /></svg>
             </div>
             <h3>Trabajo en Equipo</h3>
-            <p>Colaboración para alcanzar objetivos.</p>
+            <p>Colaboración constante para alcanzar objetivos.</p>
           </article>
           <article class="skill-card">
             <div class="skill-icon">
               <svg class="icon"><use href="#icon-brain" /></svg>
             </div>
             <h3>Pensamiento Analítico</h3>
-            <p>Toma de decisiones basadas en datos.</p>
+            <p>Toma de decisiones estructuradas basadas en datos.</p>
           </article>
           <article class="skill-card">
             <div class="skill-icon">
               <svg class="icon"><use href="#icon-monitor-code" /></svg>
             </div>
             <h3>Desarrollo de Software</h3>
-            <p>Lógica de programación y desarrollo web.</p>
+            <p>Lógica de programación, bases de datos y web.</p>
           </article>
           <article class="skill-card">
             <div class="skill-icon">
               <svg class="icon"><use href="#icon-headset" /></svg>
             </div>
             <h3>Atención y Comunicación</h3>
-            <p>Escucha activa y comunicación clara.</p>
+            <p>Escucha activa y comunicación clara con usuarios.</p>
           </article>
           <article class="skill-card">
             <div class="skill-icon">
               <svg class="icon"><use href="#icon-chart" /></svg>
             </div>
             <h3>Aprendizaje Continuo</h3>
-            <p>Adaptación rápida a nuevas tecnologías.</p>
+            <p>Adaptación ágil a nuevas herramientas y lenguajes.</p>
           </article>
         </section>
 
-        <section class="content-section" id="experiencia">
-          <div>
-            <p class="section-kicker">Trayectoria</p>
+        <section class="content-section reveal" id="experiencia">
+          <div class="section-header">
+            <p class="section-kicker">// Trayectoria</p>
             <h2>Experiencia</h2>
-            <p class="section-intro">Descubre mi camino profesional, aprendizajes clave y proyectos que definen mi experiencia en tecnología y servicio.</p>
+            <p class="section-intro">
+              Mi evolución profesional integra soporte técnico, operación en entornos exigentes
+              y desarrollo de plataformas digitales.
+            </p>
           </div>
-          <article class="experience-cta-card">
-            <p class="section-intro">He seleccionado lo más relevante de mi trayectoria para que puedas ver mis responsabilidades, crecimiento y logros en una sola página.</p>
-            <a class="primary-action" href="pages/experiencias.html">Ver experiencias</a>
-          </article>
+
+          <div class="experience-preview-stack">
+            <div class="exp-preview-grid">
+              <article class="exp-preview-card">
+                <span class="badge badge-active">En curso • Dic. 2026 – Actualidad</span>
+                <h3>Aprendiz de Desarrollo de Plataformas</h3>
+                <p class="exp-preview-org">Universidad del Sinú – Seccional Cartagena</p>
+                <p class="exp-preview-desc">
+                  Prácticas profesionales en Ambientes Virtuales apoyando el diseño,
+                  implementación y mejora continua de plataformas educativas digitales.
+                </p>
+              </article>
+
+              <article class="exp-preview-card">
+                <span class="badge">2025 – 2026</span>
+                <h3>Desarrollador de Software Junior</h3>
+                <p class="exp-preview-org">ASM Business • Full-stack &amp; Bases de Datos</p>
+                <p class="exp-preview-desc">
+                  Modelado relacional en MySQL, desarrollo de funcionalidades frontend y backend
+                  con React y Node.js, y acompañamiento en despliegues a producción.
+                </p>
+              </article>
+            </div>
+
+            <article class="experience-cta-card">
+              <p class="section-intro">
+                Explora mi árbol de evolución técnica, atributos clave y el detalle completo
+                de mi historial laboral en una vista interactiva dedicada.
+              </p>
+              <a class="primary-action" href="pages/experiencias.html">
+                Ver línea de tiempo completa
+                <svg class="icon"><use href="#icon-arrow" /></svg>
+              </a>
+            </article>
+          </div>
         </section>
 
-        <section class="content-section" id="educacion">
-          <div>
-            <p class="section-kicker">Formación</p>
+        <section class="content-section reveal" id="educacion">
+          <div class="section-header">
+            <p class="section-kicker">// Formación</p>
             <h2>Educación</h2>
+            <p class="section-intro">
+              Base académica enfocada en ingeniería de software, análisis de sistemas,
+              arquitectura de datos y pensamiento crítico.
+            </p>
           </div>
           <div class="education-stack">
-            <article class="education-card">
+            <article class="education-card education-card-featured">
               <div class="education-header">
                 <span class="badge badge-active">En curso</span>
                 <h3>Tecnólogo en Desarrollo de Software</h3>
@@ -278,26 +391,24 @@
                 <li>Análisis y diseño de sistemas</li>
                 <li>Desarrollo de aplicaciones web y de escritorio</li>
                 <li>Diseño y administración de bases de datos</li>
-                <li>Programación orientada a objetos</li>
-                <li>Ingeniería de software y metodologías de desarrollo</li>
-                <li>Prácticas profesionales desde el 9 de diciembre de 2026: Aprendiz de Desarrollo de Plataformas en Ambientes Virtuales</li>
+                <li>Programación orientada a objetos y metodologías de desarrollo</li>
+                <li>Prácticas profesionales desde el 9 de dic. de 2026 en Ambientes Virtuales</li>
               </ul>
             </article>
 
             <article class="education-card">
               <div class="education-header">
-                <span class="badge">Completado</span>
+                <span class="badge">5 semestres aprobados</span>
                 <h3>Técnico Superior en Informática</h3>
               </div>
-              <p class="institution">Instituto Universitario de Tecnología de Administración Industrial (I.U.T.A.)</p>
+              <p class="institution">
+                Instituto Universitario de Tecnología de Administración Industrial (I.U.T.A.)
+              </p>
               <p class="year">Estado Miranda, Venezuela | 2020</p>
               <ul class="education-highlights">
-                <li>Cinco semestres aprobados</li>
-                <li>Desarrollo de software</li>
-                <li>Sistemas operativos y redes</li>
-                <li>Soporte técnico</li>
-                <li>Análisis de datos</li>
                 <li>Fundamentos de programación y arquitectura de computadores</li>
+                <li>Desarrollo de software y análisis de datos</li>
+                <li>Sistemas operativos, redes y soporte técnico</li>
               </ul>
             </article>
 
@@ -323,164 +434,365 @@
               <p class="year">Estado Miranda, Venezuela | 2015</p>
               <ul class="education-highlights">
                 <li>Culminación satisfactoria de educación media técnica</li>
-                <li>Ciencias Sociales</li>
                 <li>Competencias en investigación, análisis y comunicación</li>
-                <li>Bases en sociología y estudios sociales</li>
               </ul>
             </article>
           </div>
         </section>
 
-        <section class="content-section" id="proyectos">
-          <div>
-            <p class="section-kicker">Portafolio</p>
+        <section class="content-section reveal" id="proyectos">
+          <div class="section-header">
+            <p class="section-kicker">// Portafolio</p>
             <h2>Proyectos</h2>
+            <p class="section-intro">
+              Soluciones reales diseñadas desde el modelado de datos hasta la interfaz de usuario.
+            </p>
           </div>
 
-          <div class="project-card">
-            <div class="project-card-media">
-              <img src="assets/img/Recursos_Pagina (1).png" alt="Conecta Emprendedores" />
-              <button class="gallery-toggle" type="button" aria-label="Abrir galería">+</button>
+          <article class="project-card">
+            <div
+              class="project-card-media"
+              role="button"
+              tabindex="0"
+              aria-label="Abrir galería de imágenes de Conecta Emprendedores"
+            >
+              <img
+                src="assets/img/Recursos_Pagina (1).png"
+                alt="Vista principal de Conecta Emprendedores"
+              />
+              <span class="media-hover-badge">6 capturas disponibles</span>
+              <button
+                class="gallery-toggle"
+                type="button"
+                aria-label="Abrir galería de Conecta Emprendedores"
+              >
+                +
+              </button>
             </div>
             <div class="project-card-content">
-              <div class="project-chip">Proyecto destacado</div>
-              <h3>Conecta Emprendedores</h3>
-              <p class="project-summary">Diseño y desarrollo full-stack de una plataforma para vincular emprendedores con inversores, con búsqueda avanzada, gestión de usuarios y biblioteca de recursos integrada.</p>
-              <ul class="project-bullets">
-                <li>Flujo completo de registro y verificación de emprendedores e inversores.</li>
-                <li>Búsqueda avanzada con filtros inteligentes para oportunidades relevantes.</li>
-                <li>Panel de administración con moderación de usuarios y control de contenido.</li>
-                <li>Biblioteca de recursos integrada para potenciar capacitación y conexión.</li>
-              </ul>
-              <div class="project-meta">
-                <span>Full-stack Web</span>
-                <span>React • Node.js • MySQL</span>
+              <div>
+                <div class="project-chip">Proyecto destacado</div>
+                <h3>Conecta Emprendedores</h3>
+                <p class="project-summary">
+                  Diseño y desarrollo full-stack de una plataforma para vincular emprendedores
+                  con inversores, integrando registro multipaso, búsqueda avanzada, dashboard
+                  de métricas y biblioteca de recursos.
+                </p>
+                <ul class="project-bullets">
+                  <li>Flujo diferenciado de registro y verificación para emprendedores e inversores.</li>
+                  <li>Búsqueda avanzada con filtros inteligentes para oportunidades relevantes.</li>
+                  <li>Dashboard con métricas de conexión, tendencias del mercado y biblioteca.</li>
+                  <li>Panel de administración con moderación de usuarios y control de contenido.</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="project-meta">
+                  <span>Full-stack Web</span>
+                  <span>React</span>
+                  <span>Node.js</span>
+                  <span>MySQL</span>
+                </div>
+                <button class="project-gallery-btn" type="button">
+                  Ver galería (6)
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-section reveal" id="certificaciones">
+          <div class="section-header">
+            <p class="section-kicker">// Credenciales</p>
+            <h2>Cursos y certificaciones</h2>
+            <p class="section-intro">
+              Capacitaciones recientes que refuerzan mi perfil en desarrollo, seguridad
+              informática, inteligencia artificial generativa y toma de decisiones.
+            </p>
+          </div>
+
+          <div class="cert-section-body">
+            <div class="cert-filters" role="group" aria-label="Filtrar certificaciones por categoría">
+              <button class="filter-btn is-active" type="button" data-filter="all">
+                Todas (5)
+              </button>
+              <button class="filter-btn" type="button" data-filter="dev">
+                Desarrollo
+              </button>
+              <button class="filter-btn" type="button" data-filter="security">
+                Ciberseguridad
+              </button>
+              <button class="filter-btn" type="button" data-filter="ai">
+                IA y Estrategia
+              </button>
+            </div>
+
+            <div class="certification-grid">
+              <article class="cert-card" data-category="dev">
+                <div class="cert-card-head">
+                  <h3>Análisis para el Desarrollo Móvil con App Inventor</h3>
+                  <span>SENA • 2025</span>
+                </div>
+                <ul class="cert-bullets">
+                  <li>Desarrollo de aplicaciones móviles Android con App Inventor.</li>
+                  <li>Diseño de interfaces gráficas y lógica de programación en bloques.</li>
+                  <li>Estructuración de funcionalidades orientadas a dispositivos móviles.</li>
+                </ul>
+              </article>
+
+              <article class="cert-card" data-category="security">
+                <div class="cert-card-head">
+                  <h3>Controles y Seguridad Informática</h3>
+                  <span>SENA • 2025</span>
+                </div>
+                <ul class="cert-bullets">
+                  <li>Fundamentos de seguridad informática y gestión de riesgos.</li>
+                  <li>Controles de acceso y protección de la información.</li>
+                  <li>Buenas prácticas de ciberseguridad en equipos y redes.</li>
+                </ul>
+              </article>
+
+              <article class="cert-card" data-category="ai">
+                <div class="cert-card-head">
+                  <h3>Generative AI Prompt Engineering Basics</h3>
+                  <span>Coursera • Mayo 2025 – Junio 2025</span>
+                </div>
+                <ul class="cert-bullets">
+                  <li>Fundamentos de Inteligencia Artificial Generativa e ingeniería de prompts.</li>
+                  <li>Optimización de instrucciones para productividad y automatización.</li>
+                  <li>Uso responsable y buenas prácticas en herramientas de IA.</li>
+                </ul>
+              </article>
+
+              <article class="cert-card" data-category="ai">
+                <div class="cert-card-head">
+                  <h3>Cómo Resolver Problemas y Tomar Decisiones con Eficacia</h3>
+                  <span>Coursera • Mayo 2025</span>
+                </div>
+                <ul class="cert-bullets">
+                  <li>Métodos estructurados de análisis, pensamiento crítico y priorización.</li>
+                  <li>Resolución efectiva de situaciones complejas en entornos laborales.</li>
+                </ul>
+              </article>
+
+              <article class="cert-card" data-category="security">
+                <div class="cert-card-head">
+                  <h3>Hacking WiFi</h3>
+                  <span>Hacker Mentor Academy • Agosto 2024</span>
+                </div>
+                <ul class="cert-bullets">
+                  <li>Seguridad en redes inalámbricas y evaluación de vulnerabilidades WiFi.</li>
+                  <li>Conceptos de pentesting y buenas prácticas de fortalecimiento de redes.</li>
+                </ul>
+                <p class="cert-note">
+                  Enfoque ético y educativo orientado a la evaluación y protección de redes.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section reveal" id="competencias">
+          <div class="section-header">
+            <p class="section-kicker">// Stack y Competencias</p>
+            <h2>Tecnologías y habilidades clave</h2>
+            <p class="section-intro">
+              Herramientas técnicas y competencias transversales consolidadas mediante
+              proyectos, prácticas y certificaciones.
+            </p>
+          </div>
+
+          <div class="competencies-stack">
+            <div class="competencies-card">
+              <h3>Stack Técnico</h3>
+              <div class="chip-cloud">
+                <span class="chip chip-tech">HTML5 &amp; CSS3</span>
+                <span class="chip chip-tech">JavaScript</span>
+                <span class="chip chip-tech">React</span>
+                <span class="chip chip-tech">Node.js</span>
+                <span class="chip chip-tech">MySQL</span>
+                <span class="chip chip-tech">Modelado Relacional</span>
+                <span class="chip chip-tech">Git &amp; GitHub</span>
+                <span class="chip chip-tech">App Inventor</span>
+                <span class="chip chip-tech">Soporte TI &amp; Redes</span>
+                <span class="chip chip-tech">Prompt Engineering</span>
+              </div>
+            </div>
+
+            <div class="competencies-card">
+              <h3>Competencias Adquiridas</h3>
+              <div class="chip-cloud">
+                <span class="chip">Desarrollo web full-stack</span>
+                <span class="chip">Desarrollo de aplicaciones móviles</span>
+                <span class="chip">Seguridad informática y ciberseguridad</span>
+                <span class="chip">Seguridad en redes inalámbricas</span>
+                <span class="chip">Inteligencia Artificial Generativa</span>
+                <span class="chip">Automatización mediante IA</span>
+                <span class="chip">Pensamiento analítico</span>
+                <span class="chip">Resolución de problemas</span>
+                <span class="chip">Toma de decisiones</span>
+                <span class="chip">Protección de la información</span>
+                <span class="chip">Español (Nativo) • Inglés</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="content-section" id="certificaciones">
-          <div>
-            <p class="section-kicker">Credenciales</p>
-            <h2>Cursos y certificaciones</h2>
-            <p class="section-intro">Capacitaciones recientes que refuerzan mi perfil en desarrollo móvil, seguridad, IA y resolución de problemas.</p>
+        <section class="content-section reveal" id="contacto">
+          <div class="section-header">
+            <p class="section-kicker">// Contacto</p>
+            <h2>Conversemos</h2>
+            <p class="section-intro">
+              ¿Tienes una oportunidad, proyecto o colaboración en mente? Estaré encantado
+              de escucharte y aportar valor a tu equipo.
+            </p>
           </div>
-          <div class="certification-grid">
-            <article class="cert-card">
-              <div class="cert-card-head">
-                <h3>Análisis para el Desarrollo Móvil con App Inventor</h3>
-                <span>SENA</span>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div>
+                <h3>Disponible para colaborar en tecnología</h3>
+                <p>
+                  Abierto a proyectos de desarrollo web, prácticas y oportunidades en ingeniería
+                  de software y soporte TI desde Cartagena de Indias o remoto.
+                </p>
               </div>
-              <ul class="cert-bullets">
-                <li>Desarrollo de aplicaciones móviles utilizando App Inventor.</li>
-                <li>Diseño de interfaces gráficas.</li>
-                <li>Programación basada en bloques.</li>
-                <li>Desarrollo de aplicaciones Android.</li>
-                <li>Implementación de lógica de programación para dispositivos móviles.</li>
-              </ul>
-            </article>
-            <article class="cert-card">
-              <div class="cert-card-head">
-                <h3>Controles y Seguridad Informática</h3>
-                <span>SENA</span>
+              <div class="contact-actions">
+                <a class="primary-action" href="mailto:brayanrincon069@gmail.com">
+                  <svg class="icon"><use href="#icon-mail" /></svg>
+                  Enviar correo
+                </a>
+                <button
+                  class="secondary-action"
+                  type="button"
+                  data-copy-email="brayanrincon069@gmail.com"
+                >
+                  <svg class="icon"><use href="#icon-copy" /></svg>
+                  Copiar correo
+                </button>
               </div>
-              <ul class="cert-bullets">
-                <li>Fundamentos de seguridad informática.</li>
-                <li>Controles de acceso y protección de la información.</li>
-                <li>Gestión de riesgos informáticos.</li>
-                <li>Buenas prácticas de ciberseguridad.</li>
-                <li>Seguridad en equipos y redes.</li>
-              </ul>
-            </article>
-            <article class="cert-card">
-              <div class="cert-card-head">
-                <h3>Generative AI Prompt Engineering Basics</h3>
-                <span>Coursera • Mayo 2025 – Junio 2025</span>
-              </div>
-              <ul class="cert-bullets">
-                <li>Fundamentos de Inteligencia Artificial Generativa.</li>
-                <li>Ingeniería de prompts para modelos de IA.</li>
-                <li>Optimización de instrucciones para asistentes inteligentes.</li>
-                <li>Aplicación de IA en productividad y automatización.</li>
-                <li>Uso responsable y buenas prácticas en herramientas de IA.</li>
-              </ul>
-            </article>
-            <article class="cert-card">
-              <div class="cert-card-head">
-                <h3>Cómo Resolver Problemas y Tomar Decisiones con Eficacia</h3>
-                <span>Coursera • Mayo 2025</span>
-              </div>
-              <ul class="cert-bullets">
-                <li>Técnicas para la resolución de problemas.</li>
-                <li>Métodos de análisis y toma de decisiones.</li>
-                <li>Pensamiento crítico.</li>
-                <li>Priorización de alternativas.</li>
-                <li>Habilidades para la resolución en entornos laborales.</li>
-              </ul>
-            </article>
-            <article class="cert-card">
-              <div class="cert-card-head">
-                <h3>Hacking WiFi</h3>
-                <span>Hacker Mentor Academy • Agosto 2024</span>
-              </div>
-              <ul class="cert-bullets">
-                <li>Fundamentos de seguridad en redes inalámbricas.</li>
-                <li>Evaluación de vulnerabilidades WiFi.</li>
-                <li>Conceptos de pruebas de penetración (Pentesting).</li>
-                <li>Identificación de riesgos en redes inalámbricas.</li>
-                <li>Buenas prácticas para fortalecer la seguridad de redes WiFi.</li>
-              </ul>
-              <p class="cert-note">Nota: Este curso se enfoca en evaluación y fortalecimiento de la seguridad WiFi con fines éticos y educativos.</p>
-            </article>
+            </div>
+
+            <div class="contact-channels">
+              <a class="channel-card" href="mailto:brayanrincon069@gmail.com">
+                <span class="channel-label">Correo electrónico</span>
+                <span class="channel-value">brayanrincon069@gmail.com</span>
+              </a>
+              <a
+                class="channel-card"
+                href="https://www.linkedin.com/in/brayan-rincon-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="channel-label">LinkedIn</span>
+                <span class="channel-value">/in/brayan-rincon-tech</span>
+              </a>
+              <a
+                class="channel-card"
+                href="https://github.com/metalme"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="channel-label">GitHub</span>
+                <span class="channel-value">github.com/metalme</span>
+              </a>
+            </div>
           </div>
         </section>
 
-        <section class="content-section" id="competencias">
-          <div>
-            <p class="section-kicker">Competencias</p>
-            <h2>Competencias adquiridas mediante los cursos</h2>
-            <p class="section-intro">Este resumen recoge las habilidades clave desarrolladas con los cursos y certificaciones del portafolio.</p>
+        <footer class="site-footer">
+          <span>© 2026 Brayan Alexander Rincón Martínez • Cartagena de Indias, Colombia</span>
+          <div class="footer-links">
+            <a href="#inicio">Volver arriba</a>
+            <a href="pages/experiencias.html">Trayectoria</a>
+            <a href="assets/documents/Brayan Alexander Rincon Martinez.pdf" download>CV (PDF)</a>
           </div>
-          <div class="competencies-card">
-            <ul class="competency-list">
-              <li>Desarrollo de aplicaciones móviles.</li>
-              <li>Seguridad informática y ciberseguridad.</li>
-              <li>Inteligencia Artificial Generativa.</li>
-              <li>Ingeniería de prompts.</li>
-              <li>Resolución de problemas.</li>
-              <li>Toma de decisiones.</li>
-              <li>Pensamiento analítico.</li>
-              <li>Seguridad en redes inalámbricas.</li>
-              <li>Automatización mediante IA.</li>
-              <li>Buenas prácticas en protección de la información.</li>
-            </ul>
-          </div>
-        </section>
+        </footer>
       </main>
     </div>
 
-    <div id="galleryOverlay" class="gallery-overlay" aria-hidden="true">
+    <div
+      id="galleryOverlay"
+      class="gallery-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Galería de Conecta Emprendedores"
+      aria-hidden="true"
+    >
       <div class="gallery-container">
-        <button class="gallery-close" aria-label="Cerrar galería">✕</button>
-        <div class="gallery-grid">
-          <img src="assets/img/Recursos_Pagina (1).png" alt="Recurso 1" />
-          <img src="assets/img/Recursos_Pagina (2).png" alt="Recurso 2" />
-          <img src="assets/img/Recursos_Pagina (3).png" alt="Recurso 3" />
-          <img src="assets/img/Recursos_Pagina (4).png" alt="Recurso 4" />
-          <img src="assets/img/Recursos_Pagina (5).png" alt="Recurso 5" />
-          <img src="assets/img/Recursos_Pagina (6).png" alt="Recurso 6" />
-        </div>
-        <div id="lightbox" class="lightbox" aria-hidden="true">
-          <div class="lightbox-inner">
-            <button class="lightbox-close" aria-label="Cerrar imagen">✕</button>
-            <button class="lightbox-prev" aria-label="Imagen anterior">‹</button>
-            <img src="" alt="" />
-            <button class="lightbox-next" aria-label="Siguiente imagen">›</button>
+        <div class="gallery-header">
+          <div>
+            <h3>Conecta Emprendedores — Galería</h3>
+            <p>Haz clic en cualquier captura para ampliarla y navegar con las flechas del teclado.</p>
           </div>
         </div>
+        <button class="gallery-close" type="button" aria-label="Cerrar galería">✕</button>
+        <div class="gallery-grid">
+          <figure class="gallery-item" tabindex="0">
+            <img
+              src="assets/img/Recursos_Pagina (1).png"
+              alt="Landing page principal de Conecta Emprendedores"
+              loading="lazy"
+            />
+            <figcaption>1. Landing Page principal</figcaption>
+          </figure>
+          <figure class="gallery-item" tabindex="0">
+            <img
+              src="assets/img/Recursos_Pagina (2).png"
+              alt="Sección de recursos para emprendedores e inversionistas"
+              loading="lazy"
+            />
+            <figcaption>2. Módulo de Recursos</figcaption>
+          </figure>
+          <figure class="gallery-item" tabindex="0">
+            <img
+              src="assets/img/Recursos_Pagina (3).png"
+              alt="Formulario de registro de usuario emprendedor"
+              loading="lazy"
+            />
+            <figcaption>3. Registro de Emprendedor</figcaption>
+          </figure>
+          <figure class="gallery-item" tabindex="0">
+            <img
+              src="assets/img/Recursos_Pagina (4).png"
+              alt="Registro multipaso para inversores con datos personales, inversión y perfil"
+              loading="lazy"
+            />
+            <figcaption>4. Registro Multipaso de Inversor</figcaption>
+          </figure>
+          <figure class="gallery-item" tabindex="0">
+            <img
+              src="assets/img/Recursos_Pagina (5).png"
+              alt="Pantalla de inicio de sesión segura"
+              loading="lazy"
+            />
+            <figcaption>5. Inicio de Sesión</figcaption>
+          </figure>
+          <figure class="gallery-item" tabindex="0">
+            <img
+              src="assets/img/Recursos_Pagina (6).png"
+              alt="Dashboard de Emprendedor Pro con métricas, tendencias del mercado y biblioteca"
+              loading="lazy"
+            />
+            <figcaption>6. Dashboard Emprendedor Pro</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Cerrar imagen">✕</button>
+        <button class="lightbox-prev" type="button" aria-label="Imagen anterior">‹</button>
+        <div class="lightbox-inner">
+          <img src="" alt="" />
+          <div class="lightbox-bar">
+            <span id="lightboxCaption"></span>
+            <span id="lightboxCounter" class="lightbox-counter">1 / 6</span>
+          </div>
+        </div>
+        <button class="lightbox-next" type="button" aria-label="Siguiente imagen">›</button>
       </div>
     </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="js/main.js"></script>
   </body>

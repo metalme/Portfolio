@@ -1,25 +1,23 @@
-# Portafolio - Brayan Alexander Rincón Martínez
+# Portafolio — Brayan Alexander Rincón Martínez
 
-Portafolio web personal de un desarrollador de software en formación. Diseño moderno con tema oscuro y modo claro, navegación intuitiva y galería interactiva de proyectos.
+Portafolio web personal de Brayan Alexander Rincón Martínez, Desarrollador de Software en formación (SENA) y Aprendiz de Desarrollo de Plataformas en Ambientes Virtuales.
 
 ## Características
 
-- 🎨 **Tema oscuro/claro**: Alternancia de temas con persistencia en localStorage
-- 📱 **Diseño responsivo**: Optimizado para dispositivos móviles y escritorio
-- 🖼️ **Galería interactiva**: 
-  - Botón `+` para abrir galería de proyecto
-  - Lightbox con 6 imágenes en grid 3x2
-  - Visualización en tamaño completo con navegación prev/next
-  - Transiciones suaves entre imágenes
-  - Cierre con X, Escape, o clic en fondo
-  - Navegación con teclado (← →)
-- ⚡ **Navegación rápida**: Enlaces en sidebar para secciones principales
-- 📄 **Secciones completas**: Hero, habilidades, experiencia, educación, proyectos, certificaciones
+- 🎨 **Modo oscuro y modo claro completos**: Persistencia en `localStorage` y control accesible en escritorio y dispositivos móviles.
+- ✨ **Hero moderno y responsivo**: Retrato integrado con halo luminoso, anillos orbitales, insignias flotantes y estado profesional actual.
+- 🧭 **Navegación intuitiva con barra de progreso**: Sidebar fijo en escritorio, barra inferior flotante en móvil y sincronización automática con el scroll.
+- 🖼️ **Galería interactiva y Lightbox**:
+  - 6 capturas con descripciones de *Conecta Emprendedores*
+  - Contador de posición (`X / 6`), barra de subtítulos, precarga suave, navegación por teclado (`←`, `→`, `Esc`) y gestos táctiles (swipe)
+- 🏅 **Certificaciones filtrables**: Filtro interactivo por categoría (Todas, Desarrollo, Ciberseguridad, IA y Estrategia).
+- 🌳 **Página de Experiencias interactiva (`pages/experiencias.html`)**: Línea de tiempo animada con progreso al hacer scroll, habilidades transferibles, estado actual con barra de progreso e historial laboral completo.
+- 📬 **Sección de Contacto accionable**: Copiado de correo en un clic con notificación tipo toast, correo directo, LinkedIn, GitHub y descarga de CV en PDF.
 
 ## Estructura
 
 ```text
-Portafolio/
+Portfolio/
 |-- assets/
 |   |-- documents/
 |   |   `-- Brayan Alexander Rincon Martinez.pdf
@@ -27,7 +25,7 @@ Portafolio/
 |   `-- img/
 |       |-- brayan-hero.png
 |       |-- Recursos_Pagina (1-6).png
-|       `-- ...
+|       `-- portfolio-reference.png
 |-- css/
 |   `-- styles.css
 |-- js/
@@ -38,28 +36,18 @@ Portafolio/
 `-- README.md
 ```
 
-## Uso
+## Uso local
 
-1. Clona el repositorio
-2. Abre `index.html` en tu navegador
-3. Navega por las secciones usando el sidebar
-4. En la sección de proyectos, pulsa el `+` para ver la galería
+1. Clona o abre el repositorio.
+2. Abre `index.html` directamente en tu navegador o levanta un servidor estático local (por ejemplo, `python -m http.server 8000`).
 
 ## Tecnologías
 
-- HTML5
-- CSS3 (custom properties, grid, animaciones)
-- JavaScript vanilla (sin dependencias)
-
-## Características de la galería
-
-- Preload de imágenes para transiciones suaves
-- Indicador de posición (imagen X de Y)
-- Animaciones fade + scale (280ms)
-- Wrap-around en navegación (última → primera)
-- Accesible (ARIA labels, navegación por teclado)
+- HTML5 semántico y accesible
+- CSS3 moderno (Custom Properties, Grid, Flexbox, Glassmorphism, `prefers-reduced-motion`)
+- JavaScript vanilla modular (sin dependencias)
+- Tipografía: Plus Jakarta Sans & JetBrains Mono
 
 ## Licencia
 
 Proyecto personal • 2026
-
