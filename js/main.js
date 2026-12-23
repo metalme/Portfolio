@@ -81,7 +81,7 @@
     "proj.intro":
       "Real-world solutions built from problem analysis and database modeling through to the final interface.",
     "proj.p1.mediaBadge": "6 screenshots available",
-    "proj.p1.chip": "Case Study • Featured Project",
+    "proj.p1.chip": "Featured Project • Live Demo",
     "proj.p1.summary":
       "Full-stack web platform designed to connect entrepreneurs with investors through multi-step registration, filtered search, live metrics, and a resource library.",
     "proj.case.problemLabel": "Problem",
@@ -89,12 +89,39 @@
     "proj.p1.problem":
       "Entrepreneurs with viable ventures lack a structured, verifiable channel to present projects to investors filtered by stage and sector.",
     "proj.p1.solution":
-      "MySQL relational database modeling, role-based flows in React/Node.js, entrepreneur metrics dashboard, and admin moderation panel.",
+      "MySQL relational database modeling, Node.js/Express API with Cloudinary, entrepreneur metrics dashboard, and content moderation panel.",
     "proj.p1.b1": "Multi-step onboarding and separate verification flows for founders and investors.",
     "proj.p1.b2": "Advanced filtered search and Entrepreneur Pro dashboard with market trends.",
     "proj.p1.b3": "Integrated resource library (Pitch Deck, Legal Tech) and content moderation.",
+    "proj.p1.demoBtn": "Open Live Demo ↗",
     "proj.p1.galleryBtn": "View gallery (6)",
     "proj.githubBtn": "GitHub",
+    "proj.wipBadge": "In Progress • Institutional Project",
+    "proj.privateRepo": "🔒 Private institutional",
+    "proj.p2.mediaBadge": "3 sample views",
+    "proj.p2.title": "Multi-Agent Pedagogical Factory (ADK)",
+    "proj.p2.summary":
+      "Institutional multi-agent platform built with Google ADK and a web portal to generate virtual course deliverables from academic syllabi with accessibility checks.",
+    "proj.p2.problem":
+      "Manually authoring guides, OVA storyboards, scripts, and assessments from each syllabus takes weeks of repetitive work in virtual learning teams.",
+    "proj.p2.solution":
+      "Sequential Python agent orchestration (Google ADK + LiteLLM), role-based web portal, DOCX/PDF/GIFT exports, and n8n automation pipelines.",
+    "proj.p2.b1": "Guided generation of Course Design, Learning Path, OVA Storyboard, and GIFT banks.",
+    "proj.p2.b2": "PDF/OVA accessibility validator and faculty review/approval workflow.",
+    "proj.p2.b3": "Demo-mode screenshots using synthetic data only (zero institutional PII exposed).",
+    "proj.p2.galleryBtn": "View screenshots (3)",
+    "proj.p3.mediaBadge": "3 public views",
+    "proj.p3.title": "Undergraduate Clearance Portal (Paz y Salvo)",
+    "proj.p3.summary":
+      "Institutional web platform digitizing graduation clearance approvals across 5 university departments and generating official double-sided PDF certificates.",
+    "proj.p3.problem":
+      "Manual clearance approvals across 5 administrative areas caused delays, queues, and poor real-time visibility for graduating students.",
+    "proj.p3.solution":
+      "Full-stack Next.js 16 + TypeScript + Prisma + Neon PostgreSQL architecture with 3 roles (Student, Departments, Admin) and official PDF generation (pdf-lib).",
+    "proj.p3.b1": "Online registration across 23 academic programs with real-time tracking of 5 digital stamps.",
+    "proj.p3.b2": "Dedicated dashboards for 5 university departments plus Academic Registry control.",
+    "proj.p3.b3": "Screenshots limited strictly to the public access portal to protect sensitive data.",
+    "proj.p3.galleryBtn": "View screenshots (3)",
     "work.kicker": "// Engineering",
     "work.title": "How I build software",
     "work.intro":
@@ -151,7 +178,7 @@
     "stack.l3.c2": "IT Support",
     "stack.l3.c3": "Networking & Diagnostics",
     "stack.l3.c4": "Information Security",
-    "stack.l4.title": "Applied AI & Productivity",
+    "stack.l4.title": "Applied AI & Agents",
     "stack.l4.c2": "Generative AI",
     "stack.l4.c3": "Workflow Automation",
     "stack.l4.c4": "Technical Documentation",
@@ -497,14 +524,101 @@
     });
   }
 
-  // ================= GALLERY & LIGHTBOX =================
+  // ================= MULTI-PROJECT GALLERY & LIGHTBOX =================
   const overlay = document.getElementById("galleryOverlay");
   if (overlay) {
-    const galleryTriggers = document.querySelectorAll(
-      ".gallery-toggle, .project-card-media, .project-gallery-btn"
-    );
+    const PROJECT_GALLERIES = {
+      conecta: {
+        titleEs: "Conecta Emprendedores — Galería",
+        titleEn: "Conecta Emprendedores — Gallery",
+        subEs: "Haz clic en cualquier captura para ampliarla y navegar con las flechas del teclado.",
+        subEn: "Click any screenshot to enlarge it and navigate with your keyboard arrows.",
+        slides: [
+          {
+            src: "assets/img/conecta-1.webp",
+            es: "1. Landing Page principal",
+            en: "1. Main Landing Page",
+          },
+          {
+            src: "assets/img/conecta-2.webp",
+            es: "2. Módulo de Recursos",
+            en: "2. Resources Module",
+          },
+          {
+            src: "assets/img/conecta-3.webp",
+            es: "3. Registro de Emprendedor",
+            en: "3. Entrepreneur Registration",
+          },
+          {
+            src: "assets/img/conecta-4.webp",
+            es: "4. Registro Multipaso de Inversor",
+            en: "4. Multi-step Investor Registration",
+          },
+          {
+            src: "assets/img/conecta-5.webp",
+            es: "5. Inicio de Sesión",
+            en: "5. Secure Login Screen",
+          },
+          {
+            src: "assets/img/conecta-6.webp",
+            es: "6. Dashboard Emprendedor Pro",
+            en: "6. Entrepreneur Pro Dashboard",
+          },
+        ],
+      },
+      agentes: {
+        titleEs: "Fábrica Pedagógica ADK — Vistas de Muestra (En construcción)",
+        titleEn: "Multi-Agent Pedagogical Factory (ADK) — Sample Views (In Progress)",
+        subEs: "Interfaz institucional con datos sintéticos de demostración (sin exposición de información privada).",
+        subEn: "Institutional UI rendered with synthetic demo data only (zero private information exposed).",
+        slides: [
+          {
+            src: "assets/img/agentes-1.webp",
+            es: "1. Portal Institucional de Acceso ADK",
+            en: "1. Institutional ADK Access Portal",
+          },
+          {
+            src: "assets/img/agentes-2.webp",
+            es: "2. Asistente Educativo Multi-Agente (Modo demostración)",
+            en: "2. Multi-Agent Educational Assistant (Demo Mode)",
+          },
+          {
+            src: "assets/img/agentes-3.webp",
+            es: "3. Panel de Recursos y Entregables Generados (Muestra)",
+            en: "3. Generated Deliverables Dashboard (Sample)",
+          },
+        ],
+      },
+      pazysalvo: {
+        titleEs: "Sistema de Paz y Salvo Pregrado — Vistas Públicas (En construcción)",
+        titleEn: "Undergraduate Clearance Portal — Public Views (In Progress)",
+        subEs: "Capturas limitadas al portal público de ingreso para resguardar la privacidad institucional.",
+        subEn: "Screenshots restricted strictly to the public access portal to protect institutional privacy.",
+        slides: [
+          {
+            src: "assets/img/pazysalvo-1.webp",
+            es: "1. Portal de Acceso — Ingreso de Estudiantes",
+            en: "1. Access Portal — Student Sign-In",
+          },
+          {
+            src: "assets/img/pazysalvo-2.webp",
+            es: "2. Registro de Nuevo Estudiante (23 programas)",
+            en: "2. New Student Registration (23 programs)",
+          },
+          {
+            src: "assets/img/pazysalvo-3.webp",
+            es: "3. Acceso para Funcionarios y 5 Dependencias",
+            en: "3. Staff & 5 Departments Portal Access",
+          },
+        ],
+      },
+    };
+
+    const galleryTriggers = document.querySelectorAll("[data-open-gallery]");
     const closeBtn = overlay.querySelector(".gallery-close");
-    const galleryItems = Array.from(overlay.querySelectorAll(".gallery-item"));
+    const galleryTitleEl = document.getElementById("galleryTitle");
+    const gallerySubEl = document.getElementById("gallerySubtitle");
+    const galleryGridEl = document.getElementById("galleryGrid");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = lightbox?.querySelector("img");
     const lightboxCaption = document.getElementById("lightboxCaption");
@@ -513,25 +627,55 @@
     const lightboxPrev = lightbox?.querySelector(".lightbox-prev");
     const lightboxNext = lightbox?.querySelector(".lightbox-next");
 
+    let activeGalleryKey = "conecta";
+    let activeSlides = PROJECT_GALLERIES.conecta.slides;
     let currentIndex = -1;
     let touchStartX = 0;
-
-    function getSlideData(idx) {
-      const item = galleryItems[idx];
-      const img = item?.querySelector("img");
-      const caption = item?.querySelector("figcaption")?.textContent?.trim() || img?.alt || "";
-      return {
-        src: img?.getAttribute("src") || "",
-        alt: img?.getAttribute("alt") || caption,
-        caption,
-      };
-    }
 
     function isLightboxOpen() {
       return lightbox && lightbox.getAttribute("aria-hidden") === "false";
     }
 
-    function openGallery() {
+    function renderGalleryModal(key) {
+      const config = PROJECT_GALLERIES[key] || PROJECT_GALLERIES.conecta;
+      activeGalleryKey = key;
+      activeSlides = config.slides;
+      const en = currentLang === "en";
+
+      if (galleryTitleEl) galleryTitleEl.textContent = en ? config.titleEn : config.titleEs;
+      if (gallerySubEl) gallerySubEl.textContent = en ? config.subEn : config.subEs;
+
+      if (galleryGridEl) {
+        galleryGridEl.textContent = "";
+        activeSlides.forEach((slide, idx) => {
+          const fig = document.createElement("figure");
+          fig.className = "gallery-item";
+          fig.tabIndex = 0;
+
+          const img = document.createElement("img");
+          img.src = slide.src;
+          img.alt = en ? slide.en : slide.es;
+          img.loading = "lazy";
+          img.decoding = "async";
+
+          const cap = document.createElement("figcaption");
+          cap.textContent = en ? slide.en : slide.es;
+
+          fig.append(img, cap);
+          fig.addEventListener("click", () => openLightboxByIndex(idx));
+          fig.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightboxByIndex(idx);
+            }
+          });
+          galleryGridEl.appendChild(fig);
+        });
+      }
+    }
+
+    function openGallery(key) {
+      renderGalleryModal(key || "conecta");
       overlay.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
     }
@@ -552,16 +696,17 @@
     }
 
     function openLightboxByIndex(index) {
-      if (!lightbox || !lightboxImg || galleryItems.length === 0) return;
-      currentIndex = (index + galleryItems.length) % galleryItems.length;
-      const slide = getSlideData(currentIndex);
+      if (!lightbox || !lightboxImg || activeSlides.length === 0) return;
+      currentIndex = (index + activeSlides.length) % activeSlides.length;
+      const slide = activeSlides[currentIndex];
+      const captionText = currentLang === "en" ? slide.en : slide.es;
       const wasClosed = !isLightboxOpen();
 
       const updateSlide = () => {
         lightboxImg.src = slide.src;
-        lightboxImg.alt = slide.alt;
-        if (lightboxCaption) lightboxCaption.textContent = slide.caption;
-        if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+        lightboxImg.alt = captionText;
+        if (lightboxCaption) lightboxCaption.textContent = captionText;
+        if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${activeSlides.length}`;
         requestAnimationFrame(() => {
           lightboxImg.style.opacity = "1";
           lightboxImg.style.transform = "scale(1)";
@@ -586,13 +731,13 @@
     galleryTriggers.forEach((trigger) => {
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
-        openGallery();
+        openGallery(trigger.getAttribute("data-open-gallery") || "conecta");
       });
       if (trigger.classList.contains("project-card-media")) {
         trigger.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            openGallery();
+            openGallery(trigger.getAttribute("data-open-gallery") || "conecta");
           }
         });
       }
@@ -604,16 +749,6 @@
       if (e.target === overlay) {
         closeGallery();
       }
-    });
-
-    galleryItems.forEach((item, idx) => {
-      item.addEventListener("click", () => openLightboxByIndex(idx));
-      item.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openLightboxByIndex(idx);
-        }
-      });
     });
 
     lightboxPrev?.addEventListener("click", (e) => {
@@ -663,6 +798,12 @@
         if (e.key === "ArrowRight") openLightboxByIndex(currentIndex + 1);
       } else if (overlay.getAttribute("aria-hidden") === "false" && e.key === "Escape") {
         closeGallery();
+      }
+    });
+
+    langChangeListeners.push(() => {
+      if (overlay.getAttribute("aria-hidden") === "false") {
+        renderGalleryModal(activeGalleryKey);
       }
     });
   }
@@ -1111,12 +1252,12 @@
       if (!isSubPage && document.getElementById("galleryOverlay")) {
         list.splice(list.length - 2, 0, {
           group: actGroup,
-          title: en ? "Open Project Gallery (6)" : "Abrir galería de proyecto (6)",
-          sub: "Conecta Emprendedores",
-          tag: "Gallery",
-          keywords: "gallery galeria fotos screenshots imagenes",
+          title: en ? "Open Live Demo: Conecta Emprendedores" : "Abrir Demo en Vivo: Conecta Emprendedores",
+          sub: en ? "Interactive static web demo" : "Demostración web interactiva",
+          tag: "Demo",
+          keywords: "demo live conecta emprendedores app",
           run: () => {
-            document.querySelector(".gallery-toggle")?.click();
+            window.location.href = "demos/conecta-emprendedores/pages/Inicio.html";
           },
         });
       }

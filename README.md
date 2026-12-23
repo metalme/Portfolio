@@ -8,9 +8,10 @@ Portafolio web personal de Brayan Alexander Rincón Martínez, Desarrollador de 
 - 🎨 **Modo oscuro y modo claro completos**: Persistencia en `localStorage` y control accesible en escritorio y dispositivos móviles.
 - ✨ **Hero moderno y responsivo**: Retrato integrado con halo luminoso, anillos orbitales, insignias flotantes y estado profesional actual.
 - 🧭 **Navegación intuitiva con barra de progreso**: Sidebar adaptado a pantallas de portátil en escritorio, barra inferior flotante en móvil y sincronización automática con el scroll.
-- 🧩 **Proyectos en formato Caso de Estudio + Galería Lightbox**:
-  - Bloques de **Problema** y **Solución / Rol**, acceso directo a GitHub y 6 capturas con descripciones de *Conecta Emprendedores*
-  - Contador de posición (`X / 6`), barra de subtítulos, precarga suave, navegación por teclado (`←`, `→`, `Esc`) y gestos táctiles (swipe)
+- 🧩 **3 Proyectos en formato Caso de Estudio + Demo Interactiva + Galerías Lightbox**:
+  - **Conecta Emprendedores**: Demo interactiva ejecutable directamente en GitHub Pages (`demos/conecta-emprendedores/`), galería de 6 capturas y enlace a GitHub.
+  - **Fábrica Pedagógica Multi-Agente ADK** *(En construcción • Proyecto Institucional)*: 3 vistas de demostración con datos sintéticos (sin datos sensibles).
+  - **Sistema de Paz y Salvo Pregrado** *(En construcción • Proyecto Institucional)*: 3 vistas públicas del portal de acceso (sin exposición de registros privados).
 - ⚙️ **Cómo construyo software y Stack por capas**: Flujo de ingeniería en 4 pasos y tecnologías organizadas en 4 dominios (Frontend & UI, Backend & Datos, Herramientas/TI/Seguridad, IA Aplicada).
 - 🏅 **Certificaciones filtrables**: Filtro interactivo por categoría (Todas, Desarrollo, Ciberseguridad, IA y Estrategia).
 - 🌳 **Página de Experiencias interactiva (`pages/experiencias.html`)**: Línea de tiempo animada con progreso al hacer scroll, habilidades transferibles, estado actual con barra de progreso e historial laboral completo.

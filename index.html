@@ -39,7 +39,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=2.3" />
+    <link rel="stylesheet" href="css/styles.css?v=2.4" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -501,6 +501,7 @@
               class="project-card-media"
               role="button"
               tabindex="0"
+              data-open-gallery="conecta"
               aria-label="Abrir galería de imágenes de Conecta Emprendedores"
             >
               <img
@@ -515,6 +516,7 @@
               <button
                 class="gallery-toggle"
                 type="button"
+                data-open-gallery="conecta"
                 aria-label="Abrir galería de Conecta Emprendedores"
               >
                 +
@@ -522,7 +524,7 @@
             </div>
             <div class="project-card-content">
               <div>
-                <div class="project-chip" data-i18n="proj.p1.chip">Caso de Estudio • Proyecto Destacado</div>
+                <div class="project-chip project-chip-live" data-i18n="proj.p1.chip">Proyecto Destacado • Demo en Vivo</div>
                 <h3>Conecta Emprendedores</h3>
                 <p class="project-summary" data-i18n="proj.p1.summary">
                   Plataforma web full-stack diseñada para conectar emprendedores con inversores
@@ -540,7 +542,7 @@
                   <div class="case-block">
                     <span class="case-label" data-i18n="proj.case.solutionLabel">Solución y Rol</span>
                     <p data-i18n="proj.p1.solution">
-                      Modelado relacional en MySQL, flujos diferenciados por rol en React/Node.js,
+                      Modelado relacional en MySQL, API en Node.js/Express con Cloudinary,
                       dashboard con métricas y panel de moderación de contenido.
                     </p>
                   </div>
@@ -555,12 +557,23 @@
               <div class="project-footer">
                 <div class="project-meta">
                   <span>Full-stack Web</span>
-                  <span>React</span>
-                  <span>Node.js</span>
+                  <span>Node.js / Express</span>
                   <span>MySQL</span>
+                  <span>JavaScript</span>
                 </div>
                 <div class="project-actions-row">
-                  <button class="project-gallery-btn" type="button" data-i18n="proj.p1.galleryBtn">
+                  <a
+                    class="project-demo-btn"
+                    href="demos/conecta-emprendedores/pages/Inicio.html"
+                  >
+                    <span data-i18n="proj.p1.demoBtn">Abrir Demo en Vivo ↗</span>
+                  </a>
+                  <button
+                    class="project-gallery-btn"
+                    type="button"
+                    data-open-gallery="conecta"
+                    data-i18n="proj.p1.galleryBtn"
+                  >
                     Ver galería (6)
                   </button>
                   <a
@@ -572,6 +585,171 @@
                     <svg class="icon"><use href="#icon-github" /></svg>
                     <span data-i18n="proj.githubBtn">GitHub</span>
                   </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div
+              class="project-card-media"
+              role="button"
+              tabindex="0"
+              data-open-gallery="agentes"
+              aria-label="Abrir galería de imágenes de Fábrica Pedagógica Multi-Agente ADK"
+            >
+              <img
+                src="assets/img/agentes-2.webp"
+                alt="Vista de demostración del Asistente Educativo Multi-Agente ADK"
+                width="1024"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="media-hover-badge" data-i18n="proj.p2.mediaBadge">3 vistas de muestra</span>
+              <button
+                class="gallery-toggle"
+                type="button"
+                data-open-gallery="agentes"
+                aria-label="Abrir galería de Fábrica Pedagógica ADK"
+              >
+                +
+              </button>
+            </div>
+            <div class="project-card-content">
+              <div>
+                <div class="project-chip project-chip-wip" data-i18n="proj.wipBadge">En construcción • Proyecto Institucional</div>
+                <h3 data-i18n="proj.p2.title">Fábrica Pedagógica Multi-Agente ADK</h3>
+                <p class="project-summary" data-i18n="proj.p2.summary">
+                  Plataforma institucional de agentes conectados con Google ADK y portal web para
+                  generar recursos virtuales a partir de syllabus académicos con verificación de accesibilidad.
+                </p>
+
+                <div class="project-case-grid">
+                  <div class="case-block">
+                    <span class="case-label" data-i18n="proj.case.problemLabel">Problema</span>
+                    <p data-i18n="proj.p2.problem">
+                      La producción manual de guías, storyboards OVA, guiones y evaluaciones a partir
+                      de cada syllabus demanda semanas de trabajo repetitivo en ambientes virtuales.
+                    </p>
+                  </div>
+                  <div class="case-block">
+                    <span class="case-label" data-i18n="proj.case.solutionLabel">Solución y Rol</span>
+                    <p data-i18n="proj.p2.solution">
+                      Orquestación de agentes secuenciales en Python (Google ADK + LiteLLM), portal
+                      web con roles, exportación DOCX/PDF/GIFT y flujos automatizados con n8n.
+                    </p>
+                  </div>
+                </div>
+
+                <ul class="project-bullets">
+                  <li data-i18n="proj.p2.b1">Generación guiada de Diseño de Curso, Ruta de Aprendizaje, Storyboard OVA y bancos GIFT.</li>
+                  <li data-i18n="proj.p2.b2">Módulo de validación de accesibilidad en PDF/OVA y flujo de visto bueno docente.</li>
+                  <li data-i18n="proj.p2.b3">Capturas en modo demostración con datos sintéticos (sin exposición de datos institucionales).</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="project-meta">
+                  <span>Python</span>
+                  <span>Google ADK</span>
+                  <span>LiteLLM</span>
+                  <span>n8n</span>
+                </div>
+                <div class="project-actions-row">
+                  <button
+                    class="project-gallery-btn"
+                    type="button"
+                    data-open-gallery="agentes"
+                    data-i18n="proj.p2.galleryBtn"
+                  >
+                    Ver capturas (3)
+                  </button>
+                  <span class="project-private-pill" data-i18n="proj.privateRepo">
+                    🔒 Privado institucional
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div
+              class="project-card-media"
+              role="button"
+              tabindex="0"
+              data-open-gallery="pazysalvo"
+              aria-label="Abrir galería de imágenes del Sistema de Paz y Salvo Pregrado"
+            >
+              <img
+                src="assets/img/pazysalvo-1.webp"
+                alt="Portal de Acceso Institucional de Paz y Salvo Pregrado"
+                width="1012"
+                height="613"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="media-hover-badge" data-i18n="proj.p3.mediaBadge">3 vistas públicas</span>
+              <button
+                class="gallery-toggle"
+                type="button"
+                data-open-gallery="pazysalvo"
+                aria-label="Abrir galería del Sistema de Paz y Salvo"
+              >
+                +
+              </button>
+            </div>
+            <div class="project-card-content">
+              <div>
+                <div class="project-chip project-chip-wip" data-i18n="proj.wipBadge">En construcción • Proyecto Institucional</div>
+                <h3 data-i18n="proj.p3.title">Sistema de Paz y Salvo Pregrado</h3>
+                <p class="project-summary" data-i18n="proj.p3.summary">
+                  Aplicación web institucional para digitalizar el trámite de Paz y Salvo de grado,
+                  coordinando aprobaciones de 5 dependencias y generando el PDF oficial a doble cara.
+                </p>
+
+                <div class="project-case-grid">
+                  <div class="case-block">
+                    <span class="case-label" data-i18n="proj.case.problemLabel">Problema</span>
+                    <p data-i18n="proj.p3.problem">
+                      El trámite manual entre 5 áreas administrativas generaba demoras, filas y falta
+                      de trazabilidad en tiempo real para estudiantes próximos a grado.
+                    </p>
+                  </div>
+                  <div class="case-block">
+                    <span class="case-label" data-i18n="proj.case.solutionLabel">Solución y Rol</span>
+                    <p data-i18n="proj.p3.solution">
+                      Arquitectura full-stack en Next.js 16 + TypeScript + Prisma + Neon PostgreSQL
+                      con 3 roles (Estudiante, Dependencias, Admin) y generación oficial en PDF (pdf-lib).
+                    </p>
+                  </div>
+                </div>
+
+                <ul class="project-bullets">
+                  <li data-i18n="proj.p3.b1">Registro por facultad y carrera (23 programas) con seguimiento de 5 sellos digitales.</li>
+                  <li data-i18n="proj.p3.b2">Paneles independientes para 5 áreas administrativas y Registro y Control.</li>
+                  <li data-i18n="proj.p3.b3">Capturas limitadas al portal público de acceso para proteger datos sensibles.</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="project-meta">
+                  <span>Next.js 16</span>
+                  <span>TypeScript</span>
+                  <span>Prisma</span>
+                  <span>PostgreSQL</span>
+                  <span>pdf-lib</span>
+                </div>
+                <div class="project-actions-row">
+                  <button
+                    class="project-gallery-btn"
+                    type="button"
+                    data-open-gallery="pazysalvo"
+                    data-i18n="proj.p3.galleryBtn"
+                  >
+                    Ver capturas (3)
+                  </button>
+                  <span class="project-private-pill" data-i18n="proj.privateRepo">
+                    🔒 Privado institucional
+                  </span>
                 </div>
               </div>
             </div>
@@ -765,10 +943,10 @@
                   <span class="stack-layer-tag">01 // UI</span>
                 </div>
                 <div class="chip-cloud">
-                  <span class="chip chip-tech">HTML5</span>
-                  <span class="chip chip-tech">CSS3</span>
-                  <span class="chip chip-tech">JavaScript (ES6+)</span>
-                  <span class="chip chip-tech">React</span>
+                  <span class="chip chip-tech">HTML5 &amp; CSS3</span>
+                  <span class="chip chip-tech">JavaScript / TypeScript</span>
+                  <span class="chip chip-tech">React &amp; Next.js</span>
+                  <span class="chip chip-tech">Tailwind CSS</span>
                   <span class="chip chip-tech">Responsive Design</span>
                 </div>
               </article>
@@ -779,10 +957,10 @@
                   <span class="stack-layer-tag">02 // DATA</span>
                 </div>
                 <div class="chip-cloud">
-                  <span class="chip chip-tech">Node.js</span>
-                  <span class="chip chip-tech">MySQL</span>
-                  <span class="chip chip-tech" data-i18n="stack.l2.c3">Modelado Relacional</span>
-                  <span class="chip chip-tech">SQL</span>
+                  <span class="chip chip-tech">Node.js &amp; Express</span>
+                  <span class="chip chip-tech">Python</span>
+                  <span class="chip chip-tech">MySQL &amp; PostgreSQL</span>
+                  <span class="chip chip-tech">Prisma ORM</span>
                   <span class="chip chip-tech">APIs REST</span>
                 </div>
               </article>
@@ -794,23 +972,24 @@
                 </div>
                 <div class="chip-cloud">
                   <span class="chip chip-tech">Git &amp; GitHub</span>
+                  <span class="chip chip-tech">pdf-lib &amp; DOCX</span>
                   <span class="chip chip-tech" data-i18n="stack.l3.c2">Soporte TI</span>
                   <span class="chip chip-tech" data-i18n="stack.l3.c3">Redes y Diagnóstico</span>
                   <span class="chip chip-tech" data-i18n="stack.l3.c4">Seguridad Informática</span>
-                  <span class="chip chip-tech">App Inventor</span>
                 </div>
               </article>
 
               <article class="stack-layer-card">
                 <div class="stack-layer-head">
-                  <h3 data-i18n="stack.l4.title">IA Aplicada y Productividad</h3>
+                  <h3 data-i18n="stack.l4.title">IA Aplicada y Agentes</h3>
                   <span class="stack-layer-tag">04 // AI</span>
                 </div>
                 <div class="chip-cloud">
+                  <span class="chip chip-tech">Google ADK</span>
+                  <span class="chip chip-tech">LiteLLM</span>
+                  <span class="chip chip-tech">n8n</span>
                   <span class="chip chip-tech">Prompt Engineering</span>
                   <span class="chip chip-tech" data-i18n="stack.l4.c2">IA Generativa</span>
-                  <span class="chip chip-tech" data-i18n="stack.l4.c3">Automatización</span>
-                  <span class="chip chip-tech" data-i18n="stack.l4.c4">Documentación Técnica</span>
                 </div>
               </article>
             </div>
@@ -989,81 +1168,14 @@
       <div class="gallery-container">
         <div class="gallery-header">
           <div>
-            <h3 data-i18n="gallery.title">Conecta Emprendedores — Galería</h3>
-            <p data-i18n="gallery.subtitle">
+            <h3 id="galleryTitle" data-i18n="gallery.title">Conecta Emprendedores — Galería</h3>
+            <p id="gallerySubtitle" data-i18n="gallery.subtitle">
               Haz clic en cualquier captura para ampliarla y navegar con las flechas del teclado.
             </p>
           </div>
         </div>
         <button class="gallery-close" type="button" aria-label="Cerrar galería">✕</button>
-        <div class="gallery-grid">
-          <figure class="gallery-item" tabindex="0">
-            <img
-              src="assets/img/conecta-1.webp"
-              alt="Landing page principal de Conecta Emprendedores"
-              width="1360"
-              height="1339"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption data-i18n="gallery.cap1">1. Landing Page principal</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img
-              src="assets/img/conecta-2.webp"
-              alt="Sección de recursos para emprendedores e inversionistas"
-              width="1400"
-              height="724"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption data-i18n="gallery.cap2">2. Módulo de Recursos</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img
-              src="assets/img/conecta-3.webp"
-              alt="Formulario de registro de usuario emprendedor"
-              width="1400"
-              height="795"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption data-i18n="gallery.cap3">3. Registro de Emprendedor</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img
-              src="assets/img/conecta-4.webp"
-              alt="Registro multipaso para inversores con datos personales, inversión y perfil"
-              width="1400"
-              height="795"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption data-i18n="gallery.cap4">4. Registro Multipaso de Inversor</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img
-              src="assets/img/conecta-5.webp"
-              alt="Pantalla de inicio de sesión segura"
-              width="1400"
-              height="722"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption data-i18n="gallery.cap5">5. Inicio de Sesión</figcaption>
-          </figure>
-          <figure class="gallery-item" tabindex="0">
-            <img
-              src="assets/img/conecta-6.webp"
-              alt="Dashboard de Emprendedor Pro con métricas, tendencias del mercado y biblioteca"
-              width="1400"
-              height="795"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption data-i18n="gallery.cap6">6. Dashboard Emprendedor Pro</figcaption>
-          </figure>
-        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
       </div>
 
       <div id="lightbox" class="lightbox" aria-hidden="true">
@@ -1111,6 +1223,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js?v=2.3"></script>
+    <script src="js/main.js?v=2.4"></script>
   </body>
 </html>

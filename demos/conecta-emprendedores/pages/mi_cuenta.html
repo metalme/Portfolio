@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Conecta Emprendedores</title>
+    <link rel="stylesheet" href="../css/estilos_mi_cuenta.css">
+    <link rel="stylesheet" href="../css/sidebar_dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+<div class="app-container">
+
+<aside class="sidebar">
+        <h2>Menu</h2>
+        <div class="logo-area">
+            <i class="fa-solid fa-rocket large-logo"></i>
+            <p style="text-align: center;">Conecta <br/> Emprendedores</p>
+        </div>
+        <div class="user-profile-sidebar">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2310b981'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%23ffffff'/%3E%3Cpath d='M14 56c3-11 11-16 18-16s15 5 18 16' fill='%23ffffff'/%3E%3C/svg%3E" alt="Usuario" class="user-avatar">
+            <p class="usuarioNombre">Emprendedor Pro</p>
+        </div>
+        <ul>
+            <li><a href="./main.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="./Proyectos.html"><i class="fa-solid fa-folder"></i> Proyectos</a></li>
+            <li><a href="./inversor_exploracion.html"><i class="fa-solid fa-hand-holding-dollar"></i> Inversionistas</a></li>
+            <li><a href="./Conexion_Emprendedores.html"><i class="fa-solid fa-rocket"></i> Emprendedores</a></li>
+            <li><a href="./biblioteca.html"><i class="fa-solid fa-book"></i> Biblioteca</a></li>
+            <li><a href=""><i class="fa-solid fa-newspaper"></i> Noticias</a></li>
+            <li><a href="./notificaciones.html"><i class="fa-solid fa-bell"></i> Notificaciones</a></li>
+            <li><a href="./mensajes.html"><i class="fa-solid fa-envelope"></i> Mensajes</a></li>
+            <li class="active"><a href="./mi_cuenta.html"><i class="fa-solid fa-user"></i> Mi Cuenta</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="perfil-header">
+            <div class="header-izquierdo">
+                <h1>Perfil <span style="color: var(--accent-color);">Profesional</span></h1>
+            </div>
+            <div class="top-actions">
+                <button class="btn-icon"><i class="fa-solid fa-bell"></i></button>
+                <a href="./perfil.html" class="btn-settings"><i class="fas fa-cog"></i><span>Ajustes</span></a>
+                <button class="btn-logout" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Salir</button>
+            </div>
+        </header>
+
+
+<section class="hero-profile">
+    <div class="hero-text">
+        <h1 class="serif-title">Hola, soy <span id="hero-nombre-usuario">...</span>.</h1>
+        <p class="hero-subtitle" id="hero-descripcion">Ayudo a pequeñas empresas y emprendedores a crear experiencias digitales que sean significativas.</p>
+       <button class="btn-adri" onclick="editarDescripcion()"><i class="fa-solid fa-user-pen"></i>Editar descripción</button>
+    </div>
+
+    <!-- Mantenemos 'hero-image-container' para el CSS y sumamos 'profile-avatar-container' -->
+    <div class="hero-image-container profile-avatar-container" style="position: relative;">
+        <img src="https://via.placeholder.com/150" alt="Foto de perfil" id="user-profile-img" class="user-avatar-main">
+        
+        <!-- Botón que simula el clic -->
+        <label for="input-foto-perfil" class="btn-cambiar-foto" style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;">
+            <i class="fa-solid fa-camera"></i> Cambiar foto
+        </label>
+        
+        <!-- Input real oculto -->
+        <input type="file" id="input-foto-perfil" accept="image/*" style="display: none;">
+</div>
+</section>
+
+        <section class="stats-section">
+        <div class="stat-card">
+        <div class="stat-icon">
+        <i class="fa-solid fa-mouse-pointer"></i>
+        </div>
+        <h4 id="stat1-titulo">Más de 5 sitios web creados</h4>
+        <p style="color: var(--text-subtle);" id="stat1-texto">
+        Para 4 clientes satisfechos</p>
+        <button onclick="editarStat(1)" class="btn-mini-editar">
+        Editar
+        </button>
+        </div>
+
+        <div class="stat-card">
+        <div class="stat-icon">
+        <i class="fa-solid fa-heart"></i>
+        </div>
+        <h4 id="stat2-titulo">Más de 3 años de experiencia</h4>
+        <p style="color: var(--text-subtle);" id="stat2-texto">
+        En web y dispositivos móviles
+        </p>
+        <button onclick="editarStat(2)" class="btn-mini-editar">
+        Editar
+        </button>
+        </div>
+
+        <div class="stat-card">
+        <div class="stat-icon">
+        <i class="fa-solid fa-users"></i>
+        </div>
+        <h4 id="stat3-titulo">Activista</h4>
+        <p style="color: var(--text-subtle);" id="stat3-texto">
+        Por un mundo más inclusivo
+        </p>
+        <button onclick="editarStat(3)" class="btn-mini-editar">
+        Editar
+        </button>
+        </div>>
+        </section>
+
+        <section class="approach-section">
+            <div class="approach-image">
+                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=800" alt="Enfoque">
+            </div>
+            <div class="approach-content">
+                <h2 class="serif-title" id="titulo-enfoque">Mi enfoque</h2>
+                <h3 id="subtitulo1">Colaborativo</h3>
+                <p style="color: var(--text-subtle);" id="texto1">Creo en el poder de la colaboración para crear sitios web excepcionales. Colaboro estrechamente contigo para desarrollar un sitio que no solo refleje tu marca sino que exceda expectativas.</p>
+                <h3 id="subtitulo2">Iterativo</h3>
+                <p style="color: var(--text-subtle);" id="texto2">Adopto un enfoque iterativo en mi trabajo para garantizar que el resultado final se alinee con tu visión creativa y refleje tu identidad única.</p>
+                <button onclick="editarEnfoque()" class="btn-editar-enfoque">Editar enfoque</button>
+            </div>
+        </section>
+
+        <section class="cases-section">
+            <h2 class="serif-title">Casos de estudios</h2>
+            <div class="cases-grid">
+                <div class="case-card gold">
+                    <h3>Collette Noll<br>Interior Design</h3>
+                    <p>Concepto y creación de sitio web con foco en variedad de servicios y colaboraciones.</p>
+                    <a href="#" class="case-link">Ver proyecto</a>
+                </div>
+                <div class="case-card olive">
+                    <h3>Sofia Pazari<br>Home Goods</h3>
+                    <p>Diseño de sitio web y envases para comercialización de productos originales de belleza.</p>
+                    <a href="#" class="case-link">Ver proyecto</a>
+                </div>
+                <div class="case-card khaki">
+                    <h3>Sauce & Slice<br>Pizzeria</h3>
+                    <p>Desarrollo de identidad de marca y rediseño del sitio web para una pizzería familiar.</p>
+                    <a href="#" class="case-link">Ver proyecto</a>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+</div>
+
+<script src="../js/micuenta.js"></script>
+<script src="../js/sidebar_dashboard.js"></script>
+  <script src="../js/demo-mode.js"></script>
+</body>
+</html>
