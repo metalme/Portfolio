@@ -197,11 +197,17 @@ p {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   width: var(--sidebar-width);
-  padding: 36px 0 28px;
+  padding: 24px 0 20px;
   border-right: 1px solid var(--border);
   background: var(--glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
 }
 
 .brand {
@@ -209,7 +215,7 @@ p {
   justify-content: center;
   justify-self: center;
   color: var(--text);
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   font-style: italic;
   font-weight: 900;
   letter-spacing: -0.14em;
@@ -233,9 +239,9 @@ body.light-mode .brand {
 }
 
 .brand-dot {
-  width: 9px;
-  height: 9px;
-  margin: 18px auto 34px;
+  width: 8px;
+  height: 8px;
+  margin: 12px auto 20px;
   border-radius: 50%;
   background: var(--blue);
   box-shadow: 0 0 18px rgba(8, 124, 255, 0.85);
@@ -244,17 +250,18 @@ body.light-mode .brand {
 .side-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px;
 }
 
 .side-link {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 6px;
-  padding: 13px 10px;
+  gap: 5px;
+  padding: 10px 8px;
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -278,8 +285,33 @@ body.light-mode .brand {
 }
 
 .side-link .icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+@media (max-height: 700px) and (min-width: 861px) {
+  .sidebar {
+    padding: 14px 0 14px;
+  }
+
+  .brand {
+    font-size: 2rem;
+  }
+
+  .brand-dot {
+    margin: 8px auto 12px;
+  }
+
+  .side-link {
+    padding: 7px 6px;
+    gap: 3px;
+    font-size: 0.74rem;
+  }
+
+  .side-link .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
 }
 
 .side-link:hover,
