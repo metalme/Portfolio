@@ -4,12 +4,14 @@ Portafolio web personal de Brayan Alexander Rincón Martínez, Desarrollador de 
 
 ## Características
 
+- 🌐 **Portafolio bilingüe (`ES | EN`)**: Cambio instantáneo entre Español e Inglés con persistencia en `localStorage` en todas las páginas.
 - 🎨 **Modo oscuro y modo claro completos**: Persistencia en `localStorage` y control accesible en escritorio y dispositivos móviles.
 - ✨ **Hero moderno y responsivo**: Retrato integrado con halo luminoso, anillos orbitales, insignias flotantes y estado profesional actual.
-- 🧭 **Navegación intuitiva con barra de progreso**: Sidebar fijo en escritorio, barra inferior flotante en móvil y sincronización automática con el scroll.
-- 🖼️ **Galería interactiva y Lightbox**:
-  - 6 capturas con descripciones de *Conecta Emprendedores*
+- 🧭 **Navegación intuitiva con barra de progreso**: Sidebar adaptado a pantallas de portátil en escritorio, barra inferior flotante en móvil y sincronización automática con el scroll.
+- 🧩 **Proyectos en formato Caso de Estudio + Galería Lightbox**:
+  - Bloques de **Problema** y **Solución / Rol**, acceso directo a GitHub y 6 capturas con descripciones de *Conecta Emprendedores*
   - Contador de posición (`X / 6`), barra de subtítulos, precarga suave, navegación por teclado (`←`, `→`, `Esc`) y gestos táctiles (swipe)
+- ⚙️ **Cómo construyo software y Stack por capas**: Flujo de ingeniería en 4 pasos y tecnologías organizadas en 4 dominios (Frontend & UI, Backend & Datos, Herramientas/TI/Seguridad, IA Aplicada).
 - 🏅 **Certificaciones filtrables**: Filtro interactivo por categoría (Todas, Desarrollo, Ciberseguridad, IA y Estrategia).
 - 🌳 **Página de Experiencias interactiva (`pages/experiencias.html`)**: Línea de tiempo animada con progreso al hacer scroll, habilidades transferibles, estado actual con barra de progreso e historial laboral completo.
 - 📬 **Sección de Contacto accionable**: Copiado de correo en un clic con notificación tipo toast, correo directo, LinkedIn, GitHub y descarga de CV en PDF.

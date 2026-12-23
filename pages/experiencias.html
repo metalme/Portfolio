@@ -7,7 +7,7 @@
       name="description"
       content="Trayectoria técnica y experiencia laboral de Brayan Alexander Rincón Martínez."
     />
-    <title>Experiencias | Brayan Alexander Rincón Martínez</title>
+    <title data-i18n="meta.title.exp">Experiencias | Brayan Alexander Rincón Martínez</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -19,7 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/styles.css?v=2.0" />
+    <link rel="stylesheet" href="../css/styles.css?v=2.1" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -83,27 +83,27 @@
         <nav class="side-nav">
           <a class="side-link" href="../index.html#inicio">
             <svg class="icon"><use href="#icon-home" /></svg>
-            <span>Inicio</span>
+            <span data-i18n="nav.home">Inicio</span>
           </a>
           <a class="side-link is-active" href="#experiencia" aria-current="page">
             <svg class="icon"><use href="#icon-briefcase" /></svg>
-            <span>Experiencia</span>
+            <span data-i18n="nav.experience">Experiencia</span>
           </a>
           <a class="side-link" href="../index.html#educacion">
             <svg class="icon"><use href="#icon-education" /></svg>
-            <span>Educación</span>
+            <span data-i18n="nav.education">Educación</span>
           </a>
           <a class="side-link" href="../index.html#proyectos">
             <svg class="icon"><use href="#icon-folder" /></svg>
-            <span>Proyectos</span>
+            <span data-i18n="nav.projects">Proyectos</span>
           </a>
           <a class="side-link" href="../index.html#certificaciones">
             <svg class="icon"><use href="#icon-award" /></svg>
-            <span>Certificaciones</span>
+            <span data-i18n="nav.certifications">Certificaciones</span>
           </a>
           <a class="side-link" href="../index.html#contacto">
             <svg class="icon"><use href="#icon-send" /></svg>
-            <span>Contacto</span>
+            <span data-i18n="nav.contact">Contacto</span>
           </a>
         </nav>
 
@@ -123,6 +123,15 @@
 
       <main class="main-content">
         <header class="top-actions" aria-label="Enlaces rápidos">
+          <button
+            class="lang-toggle"
+            type="button"
+            aria-label="Cambiar idioma entre Español e Inglés"
+          >
+            <span class="lang-opt is-active" data-lang="es">ES</span>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </button>
           <button
             class="mobile-theme-btn"
             type="button"
@@ -163,20 +172,20 @@
             aria-label="Descargar CV en PDF"
           >
             <svg class="icon"><use href="#icon-download" /></svg>
-            Descargar CV
+            <span data-i18n="top.cv">Descargar CV</span>
           </a>
         </header>
 
         <section class="exp-page-shell" id="experiencia">
           <a class="back-link" href="../index.html">
             <svg class="icon"><use href="#icon-arrow-left" /></svg>
-            Volver al portafolio
+            <span data-i18n="expPage.back">Volver al portafolio</span>
           </a>
 
           <div class="exp-hero-head">
-            <p class="section-kicker">// Evolución Técnica</p>
-            <h1>Trayectoria y Experiencias</h1>
-            <p class="section-intro">
+            <p class="section-kicker" data-i18n="expPage.kicker">// Evolución Técnica</p>
+            <h1 data-i18n="expPage.title">Trayectoria y Experiencias</h1>
+            <p class="section-intro" data-i18n="expPage.intro">
               Un recorrido estructurado por mi crecimiento técnico, mis competencias transferibles
               y cada rol que ha fortalecido mi perfil como desarrollador de software.
             </p>
@@ -190,20 +199,20 @@
               <div class="skill-node" data-offset="0">
                 <div class="node-dot" aria-hidden="true"></div>
                 <article class="timeline-card">
-                  <span class="timeline-level">NIVEL 1 // OPERACIONES BASE</span>
+                  <span class="timeline-level" data-i18n="expPage.n1.level">NIVEL 1 // OPERACIONES BASE</span>
                   <h3>
-                    Operación de Sistemas y Hardware
+                    <span data-i18n="expPage.n1.title">Operación de Sistemas y Hardware</span>
                     <small>[Centro Empresarial Autana &amp; Cinex | 2018]</small>
                   </h3>
-                  <p>
+                  <p data-i18n="expPage.n1.desc">
                     Fundamentos técnicos operando plataformas de registro (CRM) en entorno de
                     call center, supervisión técnica de sistemas audiovisuales y proyección,
                     gestión de datos y soporte directo a usuarios.
                   </p>
                   <div class="tech-badge-row">
-                    <span class="tech-badge">Sistemas Informáticos</span>
+                    <span class="tech-badge" data-i18n="expPage.n1.t1">Sistemas Informáticos</span>
                     <span class="tech-badge">Troubleshooting AV</span>
-                    <span class="tech-badge">Gestión de Datos</span>
+                    <span class="tech-badge" data-i18n="expPage.n1.t3">Gestión de Datos</span>
                   </div>
                 </article>
               </div>
@@ -211,20 +220,20 @@
               <div class="skill-node" data-offset="1">
                 <div class="node-dot" aria-hidden="true"></div>
                 <article class="timeline-card">
-                  <span class="timeline-level">NIVEL 2 // ARQUITECTURA DE DATOS</span>
+                  <span class="timeline-level" data-i18n="expPage.n2.level">NIVEL 2 // ARQUITECTURA DE DATOS</span>
                   <h3>
-                    Modelado de Bases de Datos Relacionales
+                    <span data-i18n="expPage.n2.title">Modelado de Bases de Datos Relacionales</span>
                     <small>[ASM Business | 2025]</small>
                   </h3>
-                  <p>
+                  <p data-i18n="expPage.n2.desc">
                     Evolución hacia la arquitectura de software mediante el diseño, normalización,
                     optimización y estructuración de modelos de bases de datos para proyectos
                     tecnológicos reales.
                   </p>
                   <div class="tech-badge-row">
                     <span class="tech-badge">MySQL</span>
-                    <span class="tech-badge">Diseño Relacional</span>
-                    <span class="tech-badge">Optimización SQL</span>
+                    <span class="tech-badge" data-i18n="expPage.n2.t2">Diseño Relacional</span>
+                    <span class="tech-badge" data-i18n="expPage.n2.t3">Optimización SQL</span>
                   </div>
                 </article>
               </div>
@@ -232,12 +241,12 @@
               <div class="skill-node" data-offset="2">
                 <div class="node-dot" aria-hidden="true"></div>
                 <article class="timeline-card">
-                  <span class="timeline-level">NIVEL 3 // FULL-STACK &amp; DESPLIEGUE</span>
+                  <span class="timeline-level" data-i18n="expPage.n3.level">NIVEL 3 // FULL-STACK &amp; DESPLIEGUE</span>
                   <h3>
-                    Desarrollador de Software Junior
+                    <span data-i18n="expPage.n3.title">Desarrollador de Software Junior</span>
                     <small>[ASM Business | 2025 – 2026]</small>
                   </h3>
-                  <p>
+                  <p data-i18n="expPage.n3.desc">
                     Participación activa en el ciclo completo de desarrollo: construcción de
                     interfaces, lógica de servidor, integración con bases de datos y despliegue
                     continuo de nuevas funcionalidades a producción.
@@ -246,7 +255,7 @@
                     <span class="tech-badge">React</span>
                     <span class="tech-badge">Node.js</span>
                     <span class="tech-badge">JavaScript</span>
-                    <span class="tech-badge">Despliegues</span>
+                    <span class="tech-badge" data-i18n="expPage.n3.t4">Despliegues</span>
                   </div>
                 </article>
               </div>
@@ -254,20 +263,20 @@
               <div class="skill-node" data-offset="3">
                 <div class="node-dot" aria-hidden="true"></div>
                 <article class="timeline-card">
-                  <span class="timeline-level">NIVEL 4 // AMBIENTES VIRTUALES (ACTUAL)</span>
+                  <span class="timeline-level" data-i18n="expPage.n4.level">NIVEL 4 // AMBIENTES VIRTUALES (ACTUAL)</span>
                   <h3>
-                    Aprendiz de Desarrollo de Plataformas
-                    <small>[Universidad del Sinú | Dic. 2026 – Actualidad]</small>
+                    <span data-i18n="expPage.n4.title">Aprendiz de Desarrollo de Plataformas</span>
+                    <small data-i18n="expPage.n4.org">[Universidad del Sinú | Dic. 2026 – Actualidad]</small>
                   </h3>
-                  <p>
+                  <p data-i18n="expPage.n4.desc">
                     Prácticas profesionales desarrollando y fortaleciendo plataformas educativas
                     en el área de Ambientes Virtuales, aplicando buenas prácticas de ingeniería
                     de software en un entorno académico real.
                   </p>
                   <div class="tech-badge-row">
-                    <span class="tech-badge">Plataformas Web</span>
-                    <span class="tech-badge">Ambientes Virtuales</span>
-                    <span class="tech-badge">Trabajo Institucional</span>
+                    <span class="tech-badge" data-i18n="expPage.n4.t1">Plataformas Web</span>
+                    <span class="tech-badge" data-i18n="expPage.n4.t2">Ambientes Virtuales</span>
+                    <span class="tech-badge" data-i18n="expPage.n4.t3">Trabajo Institucional</span>
                   </div>
                 </article>
               </div>
@@ -276,16 +285,16 @@
             <div class="growth-grid reveal">
               <div>
                 <div class="sub-heading">
-                  <p class="kicker-purple">// Habilidades Transferibles</p>
-                  <h2>Atributos Base</h2>
+                  <p class="kicker-purple" data-i18n="expPage.perksKicker">// Habilidades Transferibles</p>
+                  <h2 data-i18n="expPage.perksTitle">Atributos Base</h2>
                 </div>
 
                 <div class="perks-grid">
                   <article class="perk">
                     <div class="perk-icon" aria-hidden="true">⚡</div>
-                    <h4>Gestión de Flujos y Cuellos de Botella</h4>
-                    <div class="perk-origin">Origen: Operaciones y Logística</div>
-                    <p>
+                    <h4 data-i18n="expPage.p1.title">Gestión de Flujos y Cuellos de Botella</h4>
+                    <div class="perk-origin" data-i18n="expPage.p1.origin">Origen: Operaciones y Logística</div>
+                    <p data-i18n="expPage.p1.desc">
                       Coordinación de equipos interdisciplinarios para reducir tiempos de espera
                       y tomar decisiones oportunas bajo presión.
                     </p>
@@ -293,9 +302,9 @@
 
                   <article class="perk">
                     <div class="perk-icon" aria-hidden="true">💬</div>
-                    <h4>Comunicación y Resolución de Conflictos</h4>
-                    <div class="perk-origin">Origen: Atención al Cliente (SLA)</div>
-                    <p>
+                    <h4 data-i18n="expPage.p2.title">Comunicación y Resolución de Conflictos</h4>
+                    <div class="perk-origin" data-i18n="expPage.p2.origin">Origen: Atención al Cliente (SLA)</div>
+                    <p data-i18n="expPage.p2.desc">
                       Escucha activa y empatía para traducir necesidades del usuario final en
                       soluciones concretas con altos estándares de calidad.
                     </p>
@@ -303,9 +312,9 @@
 
                   <article class="perk">
                     <div class="perk-icon" aria-hidden="true">🎯</div>
-                    <h4>Precisión y Atención al Detalle</h4>
-                    <div class="perk-origin">Origen: Restaurante y Audiovisual</div>
-                    <p>
+                    <h4 data-i18n="expPage.p3.title">Precisión y Atención al Detalle</h4>
+                    <div class="perk-origin" data-i18n="expPage.p3.origin">Origen: Restaurante y Audiovisual</div>
+                    <p data-i18n="expPage.p3.desc">
                       Rigor en tareas críticas donde la verificación y el cumplimiento exacto de
                       protocolos técnicos marcan la diferencia.
                     </p>
@@ -313,9 +322,9 @@
 
                   <article class="perk">
                     <div class="perk-icon" aria-hidden="true">🚀</div>
-                    <h4>Aprendizaje Rápido y Adaptabilidad</h4>
-                    <div class="perk-origin">Origen: Trayectoria Multisectorial</div>
-                    <p>
+                    <h4 data-i18n="expPage.p4.title">Aprendizaje Rápido y Adaptabilidad</h4>
+                    <div class="perk-origin" data-i18n="expPage.p4.origin">Origen: Trayectoria Multisectorial</div>
+                    <p data-i18n="expPage.p4.desc">
                       Capacidad comprobada para dominar nuevas herramientas, metodologías y
                       tecnologías en corto tiempo.
                     </p>
@@ -325,23 +334,23 @@
 
               <div>
                 <div class="sub-heading">
-                  <p class="kicker-green">// Misión Activa</p>
-                  <h2>Estado Actual</h2>
+                  <p class="kicker-green" data-i18n="expPage.questKicker">// Misión Activa</p>
+                  <h2 data-i18n="expPage.questTitle">Estado Actual</h2>
                 </div>
 
                 <article class="quest-card">
                   <div class="quest-status">
                     <span class="status-dot" aria-hidden="true"></span>
-                    EN CURSO • DESDE 9 DIC. 2026
+                    <span data-i18n="expPage.questStatus">EN CURSO • DESDE 9 DIC. 2026</span>
                   </div>
-                  <h4>Prácticas Profesionales: Desarrollo de Plataformas</h4>
-                  <p>
-                    <strong>Aprendiz</strong> en el área de Ambientes Virtuales de la Universidad
-                    del Sinú – Seccional Cartagena. Participación activa en el desarrollo y mejora
-                    de plataformas digitales dentro de un entorno académico real.
+                  <h4 data-i18n="expPage.questHeading">Prácticas Profesionales: Desarrollo de Plataformas</h4>
+                  <p data-i18n="expPage.questDesc">
+                    Aprendiz en el área de Ambientes Virtuales de la Universidad del Sinú – Seccional
+                    Cartagena. Participación activa en el desarrollo y mejora de plataformas digitales
+                    dentro de un entorno académico real.
                   </p>
                   <div class="quest-progress-head">
-                    <span>Progreso Tecnólogo SENA (2027)</span>
+                    <span data-i18n="expPage.questProgressLabel">Progreso Tecnólogo SENA (2027)</span>
                     <span>75%</span>
                   </div>
                   <div class="progress-bar" aria-label="Progreso de formación tecnológica: 75%">
@@ -357,81 +366,80 @@
           </div>
 
           <div class="labor-section reveal">
-            <p class="section-kicker">// Historial Laboral</p>
-            <h2>Experiencias Laborales</h2>
-            <p class="section-intro">
+            <p class="section-kicker" data-i18n="expPage.laborKicker">// Historial Laboral</p>
+            <h2 data-i18n="expPage.laborTitle">Experiencias Laborales</h2>
+            <p class="section-intro" data-i18n="expPage.laborIntro">
               Detalle de responsabilidades y logros en cada etapa profesional.
             </p>
 
             <div class="labor-grid">
               <article class="work-card work-card-current">
-                <span class="work-tag">💻 Práctica Profesional</span>
-                <h4>Aprendiz de Desarrollo de Plataformas</h4>
+                <span class="work-tag" data-i18n="expPage.w1.tag">💻 Práctica Profesional</span>
+                <h4 data-i18n="expPage.w1.title">Aprendiz de Desarrollo de Plataformas</h4>
                 <ul>
-                  <li><strong>Desarrollo digital:</strong> Apoyo en el diseño, implementación y mejora de plataformas y soluciones tecnológicas.</li>
-                  <li><strong>Ambiente académico:</strong> Contribución al funcionamiento de Ambientes Virtuales para fortalecer la experiencia educativa.</li>
-                  <li><strong>Trabajo colaborativo:</strong> Coordinación con equipos institucionales para identificar necesidades y ejecutar mejoras.</li>
-                  <li><strong>Aplicación profesional:</strong> Uso de conocimientos en desarrollo de software, bases de datos y solución de problemas en escenarios reales.</li>
+                  <li data-i18n="expPage.w1.b1">Apoyo en el diseño, implementación y mejora de plataformas y soluciones tecnológicas.</li>
+                  <li data-i18n="expPage.w1.b2">Contribución al funcionamiento de Ambientes Virtuales para fortalecer la experiencia educativa.</li>
+                  <li data-i18n="expPage.w1.b3">Coordinación con equipos institucionales para identificar necesidades y ejecutar mejoras.</li>
+                  <li data-i18n="expPage.w1.b4">Aplicación de desarrollo de software, bases de datos y resolución de problemas en escenarios reales.</li>
                 </ul>
-                <div class="work-meta">
-                  <strong>Universidad del Sinú – Seccional Cartagena</strong> (Cartagena, Colombia) | Ambientes Virtuales | 9 dic. 2026 – Actualidad
+                <div class="work-meta" data-i18n="expPage.w1.meta">
+                  Universidad del Sinú – Seccional Cartagena (Cartagena, Colombia) | Ambientes Virtuales | 9 dic. 2026 – Actualidad
                 </div>
               </article>
 
               <article class="work-card">
-                <span class="work-tag">🍽️ Restaurante</span>
-                <h4>Expeditor en Área de Restaurante</h4>
+                <span class="work-tag" data-i18n="expPage.w2.tag">🍽️ Restaurante</span>
+                <h4 data-i18n="expPage.w2.title">Expeditor en Área de Restaurante</h4>
                 <ul>
-                  <li><strong>Coordinación de salida:</strong> Supervisión de platos garantizando puntualidad, presentación y cumplimiento de estándares de calidad.</li>
-                  <li><strong>Flujo de trabajo:</strong> Optimización constante de procesos entre cocina, repostería y meseros para reducir tiempos de espera.</li>
-                  <li><strong>Comunicación:</strong> Coordinación efectiva con múltiples equipos para cumplir objetivos de turno.</li>
-                  <li><strong>Control de calidad:</strong> Verificación de temperatura, presentación y completitud antes de entrega al comensal.</li>
-                  <li><strong>Logro:</strong> Reducción de demoras y mejora en satisfacción del cliente mediante optimización de procesos.</li>
+                  <li data-i18n="expPage.w2.b1">Supervisión de salida de platos garantizando puntualidad, presentación y calidad.</li>
+                  <li data-i18n="expPage.w2.b2">Optimización constante del flujo entre cocina, repostería y meseros para reducir demoras.</li>
+                  <li data-i18n="expPage.w2.b3">Coordinación efectiva con múltiples equipos para cumplir metas en turnos de alta demanda.</li>
+                  <li data-i18n="expPage.w2.b4">Mejora sostenida en la satisfacción del comensal mediante control riguroso de procesos.</li>
                 </ul>
-                <div class="work-meta">
-                  <strong>El Burlador Mediterráneo</strong> (Cartagena, Colombia) | Sep. 2023 – 6 de diciembre de 2026
+                <div class="work-meta" data-i18n="expPage.w2.meta">
+                  El Burlador Mediterráneo (Cartagena, Colombia) | Sep. 2023 – 6 de diciembre de 2026
                 </div>
               </article>
 
               <article class="work-card">
                 <span class="work-tag">📞 Call Center</span>
-                <h4>Operador Integral / Operador Telefónico</h4>
+                <h4 data-i18n="expPage.w3.title">Operador Integral / Operador Telefónico</h4>
                 <ul>
-                  <li><strong>Gestión de llamadas:</strong> Manejo de alto volumen de llamadas entrantes y salientes con tiempos de respuesta optimizados.</li>
-                  <li><strong>Sistemas CRM:</strong> Operación de plataformas de seguimiento de casos, registro de datos y actualización de clientes.</li>
-                  <li><strong>Ventas y encuestas:</strong> Participación en campañas comerciales, validación de datos y recopilación de feedback.</li>
-                  <li><strong>Escucha activa y SLA:</strong> Cumplimiento de protocolos de servicio, métricas de calidad y estándares de atención.</li>
+                  <li data-i18n="expPage.w3.b1">Gestión de alto volumen de llamadas entrantes y salientes con tiempos optimizados.</li>
+                  <li data-i18n="expPage.w3.b2">Operación de plataformas CRM para seguimiento de casos, registro y actualización de datos.</li>
+                  <li data-i18n="expPage.w3.b3">Participación en campañas comerciales, validación de información y encuestas de servicio.</li>
+                  <li data-i18n="expPage.w3.b4">Cumplimiento de protocolos SLA, métricas de calidad y escucha activa.</li>
                 </ul>
                 <div class="work-meta">
-                  <strong>Centro Empresarial Autana</strong> (Distrito Capital, Venezuela) | Oct. 2018 – Dic. 2018
+                  Centro Empresarial Autana (Distrito Capital, Venezuela) | Oct. 2018 – Dic. 2018
                 </div>
               </article>
 
               <article class="work-card">
-                <span class="work-tag">🎬 Audiovisual</span>
-                <h4>Empleado General de Cine / Auxiliar de Operaciones</h4>
+                <span class="work-tag" data-i18n="expPage.w4.tag">🎬 Audiovisual</span>
+                <h4 data-i18n="expPage.w4.title">Empleado General de Cine / Auxiliar de Operaciones</h4>
                 <ul>
-                  <li><strong>Supervisión técnica:</strong> Monitoreo y control de sistemas de sonido y proyección para garantizar la calidad de cada función.</li>
-                  <li><strong>Mantenimiento preventivo:</strong> Inspección diaria de equipos audiovisuales y resolución ágil de fallos técnicos.</li>
-                  <li><strong>Atención al cliente y caja:</strong> Operación de taquilla, ventas, arqueo de caja y control de inventario.</li>
-                  <li><strong>Seguridad:</strong> Aplicación de protocolos de evacuación, revisión de salas y apoyo en eventos especiales.</li>
+                  <li data-i18n="expPage.w4.b1">Supervisión técnica de sistemas de sonido y proyección para garantizar funciones sin fallos.</li>
+                  <li data-i18n="expPage.w4.b2">Mantenimiento preventivo diario de equipos audiovisuales y diagnóstico ágil de incidencias.</li>
+                  <li data-i18n="expPage.w4.b3">Atención al cliente en taquilla, ventas, arqueo de caja y control de inventario.</li>
+                  <li data-i18n="expPage.w4.b4">Aplicación de protocolos de seguridad, evacuación y soporte en eventos especiales.</li>
                 </ul>
                 <div class="work-meta">
-                  <strong>Salas de Sonido y Audio Visual Cinex</strong> (Miranda, Venezuela) | Mar. 2018 – Jun. 2018
+                  Salas de Sonido y Audio Visual Cinex (Miranda, Venezuela) | Mar. 2018 – Jun. 2018
                 </div>
               </article>
 
               <article class="work-card">
-                <span class="work-tag">💻 TI / Soporte</span>
-                <h4>Soporte Técnico y Resolución de Problemas</h4>
+                <span class="work-tag" data-i18n="expPage.w5.tag">💻 TI / Soporte</span>
+                <h4 data-i18n="expPage.w5.title">Soporte Técnico y Resolución de Problemas</h4>
                 <ul>
-                  <li><strong>Diagnóstico técnico:</strong> Análisis sistemático de incidencias de hardware y software para identificar la causa raíz.</li>
-                  <li><strong>Atención a usuarios:</strong> Comunicación clara para guiar paso a paso la solución de incidentes cotidianos.</li>
-                  <li><strong>Resolución de incidentes:</strong> Troubleshooting de redes, drivers, sistemas operativos y aplicaciones.</li>
-                  <li><strong>Documentación y mejora continua:</strong> Registro de casos y prevención de incidencias recurrentes.</li>
+                  <li data-i18n="expPage.w5.b1">Diagnóstico sistemático de incidencias de hardware y software para resolver la causa raíz.</li>
+                  <li data-i18n="expPage.w5.b2">Acompañamiento claro a usuarios finales paso a paso en incidentes cotidianos.</li>
+                  <li data-i18n="expPage.w5.b3">Troubleshooting de redes, drivers, sistemas operativos y aplicaciones.</li>
+                  <li data-i18n="expPage.w5.b4">Documentación de casos y prevención de fallos recurrentes.</li>
                 </ul>
-                <div class="work-meta">
-                  <strong>Experiencia Acumulada</strong> | Soporte TI y asistencia técnica
+                <div class="work-meta" data-i18n="expPage.w5.meta">
+                  Experiencia Acumulada | Soporte TI y asistencia técnica
                 </div>
               </article>
             </div>
@@ -441,14 +449,14 @@
         <footer class="site-footer">
           <span>© 2026 Brayan Alexander Rincón Martínez • Cartagena de Indias, Colombia</span>
           <div class="footer-links">
-            <a href="../index.html">Inicio</a>
-            <a href="../index.html#proyectos">Proyectos</a>
-            <a href="../index.html#contacto">Contacto</a>
+            <a href="../index.html" data-i18n="nav.home">Inicio</a>
+            <a href="../index.html#proyectos" data-i18n="nav.projects">Proyectos</a>
+            <a href="../index.html#contacto" data-i18n="nav.contact">Contacto</a>
           </div>
         </footer>
       </main>
     </div>
 
-    <script src="../js/main.js?v=2.0"></script>
+    <script src="../js/main.js?v=2.1"></script>
   </body>
 </html>

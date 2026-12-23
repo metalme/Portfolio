@@ -374,6 +374,48 @@ body.light-mode .theme-toggle span {
   left: 3px;
 }
 
+/* Language toggle button (ES | EN) */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--blue-soft);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft-strong);
+  transform: translateY(-2px);
+}
+
+.lang-toggle .lang-opt {
+  color: var(--muted);
+  transition: color 180ms ease;
+}
+
+.lang-toggle .lang-opt.is-active {
+  color: var(--blue-bright);
+}
+
+body.light-mode .lang-toggle .lang-opt.is-active {
+  color: var(--blue);
+}
+
+.lang-toggle .lang-sep {
+  color: var(--border-hover);
+}
+
 /* Mobile theme button inside top actions (hidden on desktop) */
 .mobile-theme-btn {
   display: none;
@@ -659,7 +701,7 @@ body.light-mode .skill-icon {
   font-size: clamp(0.92rem, 1.2vw, 1.05rem);
 }
 
-.profile-summary p span {
+.profile-summary p .dot-sep {
   display: inline-block;
   width: 5px;
   height: 5px;
@@ -1269,6 +1311,187 @@ body.light-mode .project-chip {
 .project-bullets li {
   margin-bottom: 8px;
   line-height: 1.5;
+}
+
+.project-case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.case-block {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  border: 1px solid var(--border);
+}
+
+.case-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--blue-bright);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+body.light-mode .case-label {
+  color: var(--blue);
+}
+
+.case-block p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.project-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-strong);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.project-repo-link .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.project-repo-link:hover {
+  border-color: var(--blue);
+  color: var(--blue-bright);
+  transform: translateY(-2px);
+}
+
+/* ================= ENGINEERING WORKFLOW ================= */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.workflow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 220ms ease, box-shadow 260ms ease;
+}
+
+.workflow-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.workflow-step {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  border: 1px solid var(--border);
+  color: var(--blue-bright);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+body.light-mode .workflow-step {
+  color: var(--blue);
+}
+
+.workflow-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.workflow-card p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ================= LAYERED TECH STACK ================= */
+.stack-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stack-layer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 220ms ease, box-shadow 260ms ease;
+}
+
+.stack-layer-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stack-layer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stack-layer-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.stack-layer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body.light-mode .stack-layer-tag {
+  color: var(--blue);
 }
 
 .project-footer {
@@ -2451,7 +2674,10 @@ body.light-mode .work-tag {
   .education-stack,
   .certification-grid,
   .perks-grid,
-  .contact-channels {
+  .contact-channels,
+  .workflow-grid,
+  .stack-layers-grid,
+  .project-case-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2489,9 +2715,29 @@ body.light-mode .work-tag {
     min-width: 0;
   }
 
+  .top-actions {
+    gap: 5px;
+    padding: 6px 8px;
+  }
+
+  .social-link,
+  .mobile-theme-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-toggle {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
   .download-button {
-    padding: 0 12px;
-    font-size: 0.82rem;
+    min-height: 36px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 0.76rem;
+    white-space: nowrap;
   }
 
   .side-link span {
