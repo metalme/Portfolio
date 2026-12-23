@@ -7,12 +7,26 @@
       name="description"
       content="Portafolio web de Brayan Alexander Rincón Martínez, Desarrollador de Software en formación (SENA) y Aprendiz de Desarrollo de Plataformas en Cartagena, Colombia."
     />
+    <link rel="canonical" href="https://metalme.github.io/Portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://metalme.github.io/Portfolio/" />
+    <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content="Brayan Alexander Rincón Martínez | Portafolio" />
     <meta
       property="og:description"
-      content="Desarrollador de Software en formación especializado en desarrollo web full-stack, bases de datos relacionales, soporte TI y resolución de problemas."
+      content="Desarrollador de Software en formación especializado en desarrollo web full-stack, bases de datos relacionales, soporte TI e IA aplicada."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://metalme.github.io/Portfolio/assets/img/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portafolio web de Brayan Alexander Rincón Martínez" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brayan Alexander Rincón Martínez | Portafolio" />
+    <meta
+      name="twitter:description"
+      content="Desarrollador de Software en formación • Full-Stack Web, MySQL, Soporte TI e IA aplicada."
+    />
+    <meta name="twitter:image" content="https://metalme.github.io/Portfolio/assets/img/og-preview.png" />
     <title data-i18n="meta.title.home">Brayan Alexander Rincón Martínez | Portafolio</title>
     <link
       rel="icon"
@@ -25,7 +39,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=2.1" />
+    <link rel="stylesheet" href="css/styles.css?v=2.3" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -126,6 +140,10 @@
         <rect x="9" y="9" width="11" height="11" rx="2" />
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
       </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </symbol>
     </svg>
 
     <div class="portfolio-shell">
@@ -179,6 +197,15 @@
       <main class="main-content">
         <header class="top-actions" aria-label="Enlaces rápidos">
           <button
+            class="cmd-trigger"
+            type="button"
+            aria-label="Abrir paleta de comandos (Ctrl+K)"
+            title="Buscar o ejecutar acciones (Ctrl+K)"
+          >
+            <svg class="icon"><use href="#icon-search" /></svg>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button
             class="lang-toggle"
             type="button"
             aria-label="Cambiar idioma entre Español e Inglés"
@@ -222,8 +249,8 @@
           </a>
           <a
             class="download-button"
-            href="assets/documents/Brayan Alexander Rincon Martinez.pdf"
-            download
+            href="assets/documents/Brayan Alexander Rincon Martinez.pdf?v=2.1"
+            download="Brayan_Alexander_Rincon_Martinez_CV.pdf"
             aria-label="Descargar CV en PDF"
           >
             <svg class="icon"><use href="#icon-download" /></svg>
@@ -287,8 +314,12 @@
             <div class="floating-badge floating-badge-left" aria-hidden="true">{}</div>
             <div class="floating-badge floating-badge-right" aria-hidden="true">&lt;/&gt;</div>
             <img
-              src="assets/img/brayan-hero.png"
+              src="assets/img/brayan-hero.webp"
               alt="Retrato de Brayan Alexander Rincón Martínez"
+              width="467"
+              height="534"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
         </section>
@@ -464,6 +495,7 @@
             </p>
           </div>
 
+          <div class="projects-stack">
           <article class="project-card">
             <div
               class="project-card-media"
@@ -472,8 +504,12 @@
               aria-label="Abrir galería de imágenes de Conecta Emprendedores"
             >
               <img
-                src="assets/img/Recursos_Pagina (1).png"
+                src="assets/img/conecta-1.webp"
                 alt="Vista principal de Conecta Emprendedores"
+                width="1360"
+                height="1339"
+                loading="lazy"
+                decoding="async"
               />
               <span class="media-hover-badge" data-i18n="proj.p1.mediaBadge">6 capturas disponibles</span>
               <button
@@ -529,7 +565,7 @@
                   </button>
                   <a
                     class="project-repo-link"
-                    href="https://github.com/metalme"
+                    href="https://github.com/metalme/Conecta_emprendedores"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -540,6 +576,37 @@
               </div>
             </div>
           </article>
+
+          <div class="github-repos-block">
+            <div class="github-repos-head">
+              <div>
+                <h3 data-i18n="repos.title">Repositorios públicos en GitHub</h3>
+                <p data-i18n="repos.subtitle">
+                  Sincronizados en tiempo real desde github.com/metalme
+                </p>
+              </div>
+              <a
+                class="project-repo-link"
+                href="https://github.com/metalme?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon"><use href="#icon-github" /></svg>
+                <span data-i18n="repos.viewAll">Ver todos</span>
+              </a>
+            </div>
+            <div
+              id="githubReposGrid"
+              class="github-repos-grid"
+              data-github-user="metalme"
+              aria-live="polite"
+            >
+              <div class="repo-skeleton" aria-hidden="true"></div>
+              <div class="repo-skeleton" aria-hidden="true"></div>
+              <div class="repo-skeleton" aria-hidden="true"></div>
+            </div>
+          </div>
+          </div>
         </section>
 
         <section class="content-section reveal" id="metodologia">
@@ -797,6 +864,82 @@
               </div>
             </div>
 
+            <div class="contact-form-card">
+              <div class="contact-form-head">
+                <h3 data-i18n="form.title">Envíame un mensaje directo</h3>
+                <p data-i18n="form.subtitle">
+                  Respondo directamente en mi correo sin que tengas que salir de la página.
+                </p>
+              </div>
+
+              <form
+                id="contactForm"
+                class="contact-form"
+                action="https://formsubmit.co/ajax/brayanrincon069@gmail.com"
+                method="POST"
+              >
+                <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" />
+                <input type="hidden" name="_subject" value="Nuevo mensaje desde tu Portafolio Web" />
+                <input type="hidden" name="_template" value="table" />
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contactName" data-i18n="form.nameLabel">Nombre</label>
+                    <input
+                      id="contactName"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Tu nombre o empresa"
+                      data-i18n-placeholder="form.namePlaceholder"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="contactEmail" data-i18n="form.emailLabel">Correo electrónico</label>
+                    <input
+                      id="contactEmail"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="nombre@empresa.com"
+                      data-i18n-placeholder="form.emailPlaceholder"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactTopic" data-i18n="form.topicLabel">Asunto</label>
+                  <select id="contactTopic" name="topic">
+                    <option value="Oportunidad laboral" data-i18n="form.opt1">Oportunidad laboral / Vacante TI</option>
+                    <option value="Proyecto o herramienta" data-i18n="form.opt2">Desarrollo de proyecto o herramienta</option>
+                    <option value="Colaboración" data-i18n="form.opt3">Colaboración técnica</option>
+                    <option value="Otro" data-i18n="form.opt4">Otro mensaje</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactMessage" data-i18n="form.msgLabel">Mensaje</label>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    required
+                    placeholder="Cuéntame sobre el proyecto, rol o idea..."
+                    data-i18n-placeholder="form.msgPlaceholder"
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                  <button type="submit" class="primary-action form-submit-btn" id="formSubmitBtn">
+                    <svg class="icon"><use href="#icon-send" /></svg>
+                    <span data-i18n="form.submit">Enviar mensaje</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
             <div class="contact-channels">
               <a class="channel-card" href="mailto:brayanrincon069@gmail.com">
                 <span class="channel-label" data-i18n="contact.emailLabel">Correo electrónico</span>
@@ -829,7 +972,7 @@
           <div class="footer-links">
             <a href="#inicio" data-i18n="footer.top">Volver arriba</a>
             <a href="pages/experiencias.html" data-i18n="footer.exp">Trayectoria</a>
-            <a href="assets/documents/Brayan Alexander Rincon Martinez.pdf" download>CV (PDF)</a>
+            <a href="assets/documents/Brayan Alexander Rincon Martinez.pdf?v=2.1" download="Brayan_Alexander_Rincon_Martinez_CV.pdf">CV (PDF)</a>
           </div>
         </footer>
       </main>
@@ -856,49 +999,67 @@
         <div class="gallery-grid">
           <figure class="gallery-item" tabindex="0">
             <img
-              src="assets/img/Recursos_Pagina (1).png"
+              src="assets/img/conecta-1.webp"
               alt="Landing page principal de Conecta Emprendedores"
+              width="1360"
+              height="1339"
               loading="lazy"
+              decoding="async"
             />
             <figcaption data-i18n="gallery.cap1">1. Landing Page principal</figcaption>
           </figure>
           <figure class="gallery-item" tabindex="0">
             <img
-              src="assets/img/Recursos_Pagina (2).png"
+              src="assets/img/conecta-2.webp"
               alt="Sección de recursos para emprendedores e inversionistas"
+              width="1400"
+              height="724"
               loading="lazy"
+              decoding="async"
             />
             <figcaption data-i18n="gallery.cap2">2. Módulo de Recursos</figcaption>
           </figure>
           <figure class="gallery-item" tabindex="0">
             <img
-              src="assets/img/Recursos_Pagina (3).png"
+              src="assets/img/conecta-3.webp"
               alt="Formulario de registro de usuario emprendedor"
+              width="1400"
+              height="795"
               loading="lazy"
+              decoding="async"
             />
             <figcaption data-i18n="gallery.cap3">3. Registro de Emprendedor</figcaption>
           </figure>
           <figure class="gallery-item" tabindex="0">
             <img
-              src="assets/img/Recursos_Pagina (4).png"
+              src="assets/img/conecta-4.webp"
               alt="Registro multipaso para inversores con datos personales, inversión y perfil"
+              width="1400"
+              height="795"
               loading="lazy"
+              decoding="async"
             />
             <figcaption data-i18n="gallery.cap4">4. Registro Multipaso de Inversor</figcaption>
           </figure>
           <figure class="gallery-item" tabindex="0">
             <img
-              src="assets/img/Recursos_Pagina (5).png"
+              src="assets/img/conecta-5.webp"
               alt="Pantalla de inicio de sesión segura"
+              width="1400"
+              height="722"
               loading="lazy"
+              decoding="async"
             />
             <figcaption data-i18n="gallery.cap5">5. Inicio de Sesión</figcaption>
           </figure>
           <figure class="gallery-item" tabindex="0">
             <img
-              src="assets/img/Recursos_Pagina (6).png"
+              src="assets/img/conecta-6.webp"
               alt="Dashboard de Emprendedor Pro con métricas, tendencias del mercado y biblioteca"
+              width="1400"
+              height="795"
               loading="lazy"
+              decoding="async"
             />
             <figcaption data-i18n="gallery.cap6">6. Dashboard Emprendedor Pro</figcaption>
           </figure>
@@ -919,8 +1080,37 @@
       </div>
     </div>
 
+    <div
+      id="cmdOverlay"
+      class="cmd-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Paleta de comandos"
+      aria-hidden="true"
+    >
+      <div class="cmd-modal">
+        <div class="cmd-input-wrap">
+          <svg class="icon"><use href="#icon-search" /></svg>
+          <input
+            id="cmdInput"
+            class="cmd-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Ir a una sección o ejecutar una acción..."
+            data-i18n-placeholder="cmd.placeholder"
+          />
+          <button type="button" class="cmd-esc" id="cmdEsc">ESC</button>
+        </div>
+        <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+        <div class="cmd-footer">
+          <span data-i18n="cmd.hintNav">↑↓ navegar • Enter abrir</span>
+          <span>Ctrl + K</span>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js?v=2.1"></script>
+    <script src="js/main.js?v=2.3"></script>
   </body>
 </html>

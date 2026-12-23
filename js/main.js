@@ -273,6 +273,25 @@
     "expPage.w5.b3": "Troubleshooting networks, drivers, operating systems, and desktop applications.",
     "expPage.w5.b4": "Documenting incidents and preventing recurring issues.",
     "expPage.w5.meta": "Accumulated Experience | IT Support & Technical Assistance",
+    "repos.title": "Public GitHub Repositories",
+    "repos.subtitle": "Synced live from github.com/metalme",
+    "repos.viewAll": "View all",
+    "form.title": "Send me a direct message",
+    "form.subtitle": "Messages go straight to my inbox without leaving this page.",
+    "form.nameLabel": "Name",
+    "form.namePlaceholder": "Your name or company",
+    "form.emailLabel": "Email address",
+    "form.emailPlaceholder": "name@company.com",
+    "form.topicLabel": "Topic",
+    "form.opt1": "Job opportunity / IT role",
+    "form.opt2": "Software project or tool",
+    "form.opt3": "Technical collaboration",
+    "form.opt4": "Other message",
+    "form.msgLabel": "Message",
+    "form.msgPlaceholder": "Tell me about the project, role, or idea...",
+    "form.submit": "Send message",
+    "cmd.placeholder": "Jump to a section or run an action...",
+    "cmd.hintNav": "↑↓ navigate • Enter open",
   };
 
   // Guardar los textos originales en español antes de traducir
@@ -281,8 +300,14 @@
     el.dataset.i18nEs = el.textContent;
   });
 
+  const i18nPlaceholders = Array.from(document.querySelectorAll("[data-i18n-placeholder]"));
+  i18nPlaceholders.forEach((el) => {
+    el.dataset.i18nPlaceholderEs = el.getAttribute("placeholder") || "";
+  });
+
   const langToggleBtn = document.querySelector(".lang-toggle");
   let currentLang = "es";
+  const langChangeListeners = [];
 
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "es";
@@ -298,11 +323,23 @@
       }
     });
 
+    i18nPlaceholders.forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (!key) return;
+      if (currentLang === "en" && TRANSLATIONS_EN[key]) {
+        el.setAttribute("placeholder", TRANSLATIONS_EN[key]);
+      } else if (el.dataset.i18nPlaceholderEs !== undefined) {
+        el.setAttribute("placeholder", el.dataset.i18nPlaceholderEs);
+      }
+    });
+
     if (langToggleBtn) {
       langToggleBtn.querySelectorAll(".lang-opt").forEach((opt) => {
         opt.classList.toggle("is-active", opt.getAttribute("data-lang") === currentLang);
       });
     }
+
+    langChangeListeners.forEach((fn) => fn(currentLang));
   }
 
   const savedLang = localStorage.getItem(LANG_KEY);
@@ -676,5 +713,571 @@
       { threshold: 0.25 }
     );
     growthObserver.observe(growthFill);
+  }
+
+  // ================= GITHUB LIVE REPOS =================
+  const reposGrid = document.getElementById("githubReposGrid");
+  if (reposGrid) {
+    const ghUser = reposGrid.getAttribute("data-github-user") || "metalme";
+    const CACHE_KEY = `gh_repos_${ghUser}_v1`;
+    const CACHE_TTL = 10 * 60 * 1000;
+    const LANG_COLORS = {
+      JavaScript: "#f7df1e",
+      TypeScript: "#3178c6",
+      HTML: "#e34c26",
+      CSS: "#2965f1",
+      Python: "#3572a5",
+      Java: "#b07219",
+      PHP: "#4f5d95",
+      SQL: "#e38c00",
+      "C#": "#178600",
+      Shell: "#89e051",
+    };
+
+    let loadedRepos = null;
+    let repoLoadFailed = false;
+
+    function formatRepoDate(iso) {
+      try {
+        const d = new Date(iso);
+        return new Intl.DateTimeFormat(currentLang === "en" ? "en-US" : "es-CO", {
+          month: "short",
+          year: "numeric",
+        }).format(d);
+      } catch {
+        return "";
+      }
+    }
+
+    function renderReposFallback() {
+      reposGrid.textContent = "";
+      const box = document.createElement("div");
+      box.className = "repo-fallback";
+
+      const text = document.createElement("span");
+      text.textContent =
+        currentLang === "en"
+          ? "Could not sync GitHub repositories right now. You can browse all public projects directly on GitHub."
+          : "No fue posible sincronizar los repositorios en este momento. Puedes ver todos los proyectos directamente en GitHub.";
+
+      const link = document.createElement("a");
+      link.className = "project-repo-link";
+      link.href = `https://github.com/${ghUser}?tab=repositories`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent =
+        currentLang === "en" ? "Open GitHub Repositories →" : "Abrir repositorios en GitHub →";
+
+      box.append(text, link);
+      reposGrid.appendChild(box);
+    }
+
+    function renderRepos(repos) {
+      if (!Array.isArray(repos) || repos.length === 0) {
+        renderReposFallback();
+        return;
+      }
+
+      reposGrid.textContent = "";
+      repos.slice(0, 6).forEach((repo) => {
+        const card = document.createElement("a");
+        card.className = "repo-card";
+        card.href = repo.html_url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const top = document.createElement("div");
+        top.className = "repo-card-top";
+
+        const title = document.createElement("h4");
+        title.className = "repo-name";
+        title.textContent = repo.name;
+
+        const badge = document.createElement("span");
+        badge.className = "repo-badge";
+        badge.textContent = repo.homepage
+          ? currentLang === "en"
+            ? "Live"
+            : "En vivo"
+          : currentLang === "en"
+            ? "Public"
+            : "Público";
+
+        top.append(title, badge);
+
+        const desc = document.createElement("p");
+        desc.className = "repo-desc";
+        desc.textContent =
+          repo.description ||
+          (currentLang === "en"
+            ? "Software project developed and versioned on GitHub."
+            : "Proyecto de software desarrollado y versionado en GitHub.");
+
+        const meta = document.createElement("div");
+        meta.className = "repo-meta";
+
+        const langWrap = document.createElement("span");
+        langWrap.className = "repo-lang";
+        const dot = document.createElement("span");
+        dot.className = "repo-lang-dot";
+        const langName = repo.language || "Code";
+        dot.style.background = LANG_COLORS[langName] || "var(--blue)";
+        const langLabel = document.createElement("span");
+        langLabel.textContent = langName;
+        langWrap.append(dot, langLabel);
+
+        const stats = document.createElement("span");
+        stats.className = "repo-stats";
+        const updated = formatRepoDate(repo.updated_at);
+        const stars = repo.stargazers_count > 0 ? `★ ${repo.stargazers_count} · ` : "";
+        stats.textContent = `${stars}${updated}`;
+
+        meta.append(langWrap, stats);
+        card.append(top, desc, meta);
+        reposGrid.appendChild(card);
+      });
+    }
+
+    async function loadGithubRepos() {
+      try {
+        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.data)) {
+            loadedRepos = cached.data;
+            renderRepos(loadedRepos);
+            return;
+          }
+        }
+
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(ghUser)}/repos?sort=updated&per_page=8`,
+          { headers: { Accept: "application/vnd.github+json" } }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.json();
+        const filtered = Array.isArray(raw)
+          ? raw.filter((r) => !r.fork).slice(0, 6)
+          : [];
+        loadedRepos = filtered.length > 0 ? filtered : (Array.isArray(raw) ? raw.slice(0, 6) : []);
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: loadedRepos }));
+        renderRepos(loadedRepos);
+      } catch {
+        repoLoadFailed = true;
+        renderReposFallback();
+      }
+    }
+
+    langChangeListeners.push(() => {
+      if (loadedRepos) renderRepos(loadedRepos);
+      else if (repoLoadFailed) renderReposFallback();
+    });
+
+    loadGithubRepos();
+  }
+
+  // ================= CONTACT FORM (FORMSUBMIT AJAX) =================
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const formStatus = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("formSubmitBtn");
+    const submitLabel = submitBtn?.querySelector("span");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      if (formData.get("_honey")) return;
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) {
+        submitLabel.textContent = currentLang === "en" ? "Sending..." : "Enviando...";
+      }
+      if (formStatus) {
+        formStatus.className = "form-status";
+        formStatus.textContent = "";
+      }
+
+      try {
+        const payload = Object.fromEntries(formData.entries());
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) throw new Error("Request failed");
+
+        contactForm.reset();
+        const okMsg =
+          currentLang === "en"
+            ? "✓ Message sent! Thank you for reaching out."
+            : "✓ ¡Mensaje enviado! Gracias por escribirme, responderé pronto.";
+        if (formStatus) {
+          formStatus.className = "form-status is-success";
+          formStatus.textContent = okMsg;
+        }
+        showToast(okMsg);
+      } catch {
+        const errMsg =
+          currentLang === "en"
+            ? "Could not send directly. Please use 'Send email' or copy my address above."
+            : "No se pudo enviar automáticamente. Usa 'Enviar correo' o copia mi dirección arriba.";
+        if (formStatus) {
+          formStatus.className = "form-status is-error";
+          formStatus.textContent = errMsg;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) {
+          submitLabel.textContent = currentLang === "en" ? "Send message" : "Enviar mensaje";
+        }
+      }
+    });
+  }
+
+  // ================= COMMAND PALETTE (CTRL+K / CMD+K) =================
+  const cmdOverlay = document.getElementById("cmdOverlay");
+  const cmdInput = document.getElementById("cmdInput");
+  const cmdList = document.getElementById("cmdList");
+  const cmdEsc = document.getElementById("cmdEsc");
+  const cmdTriggers = document.querySelectorAll(".cmd-trigger");
+
+  if (cmdOverlay && cmdInput && cmdList) {
+    const isSubPage = window.location.pathname.includes("/pages/");
+    const homePrefix = isSubPage ? "../index.html" : "";
+    const cvHref = isSubPage
+      ? "../assets/documents/Brayan Alexander Rincon Martinez.pdf?v=2.1"
+      : "assets/documents/Brayan Alexander Rincon Martinez.pdf?v=2.1";
+
+    let selectedIndex = 0;
+    let filteredActions = [];
+
+    function getCommands() {
+      const en = currentLang === "en";
+      const navGroup = en ? "Navigation" : "Navegación";
+      const actGroup = en ? "Quick Actions" : "Acciones rápidas";
+
+      const list = [
+        {
+          group: navGroup,
+          title: en ? "Home" : "Inicio",
+          sub: en ? "Hero & profile summary" : "Portada y resumen del perfil",
+          tag: "#inicio",
+          keywords: "home inicio hero top arriba",
+          run: () => navigateTo(`${homePrefix}#inicio`),
+        },
+        {
+          group: navGroup,
+          title: en ? "Experience" : "Experiencia",
+          sub: en ? "Universidad del Sinú & ASM Business" : "Universidad del Sinú y ASM Business",
+          tag: "#experiencia",
+          keywords: "experience experiencia trabajo internship practicas",
+          run: () => navigateTo(isSubPage ? "#experiencia" : "#experiencia"),
+        },
+        {
+          group: navGroup,
+          title: en ? "Full Career Timeline" : "Trayectoria completa (Árbol técnico)",
+          sub: en ? "Interactive skill tree & work history" : "Línea de tiempo interactiva e historial laboral",
+          tag: "Page",
+          keywords: "timeline trayectoria experiencias labor history",
+          run: () => {
+            window.location.href = isSubPage ? "#experiencia" : "pages/experiencias.html";
+          },
+        },
+        {
+          group: navGroup,
+          title: en ? "Education" : "Educación",
+          sub: en ? "SENA Technologist & I.U.T.A." : "Tecnólogo SENA e I.U.T.A.",
+          tag: "#educacion",
+          keywords: "education educacion sena iuta universidad estudios",
+          run: () => navigateTo(`${homePrefix}#educacion`),
+        },
+        {
+          group: navGroup,
+          title: en ? "Projects & GitHub Repos" : "Proyectos y Repositorios GitHub",
+          sub: en ? "Conecta Emprendedores case study & live repos" : "Caso de estudio y repositorios en vivo",
+          tag: "#proyectos",
+          keywords: "projects proyectos github repos conecta emprendedores",
+          run: () => navigateTo(`${homePrefix}#proyectos`),
+        },
+        {
+          group: navGroup,
+          title: en ? "How I build software" : "Cómo construyo software",
+          sub: en ? "4-step engineering workflow" : "Flujo de ingeniería en 4 pasos",
+          tag: "#metodologia",
+          keywords: "workflow metodologia engineering ingenieria git seguridad",
+          run: () => navigateTo(`${homePrefix}#metodologia`),
+        },
+        {
+          group: navGroup,
+          title: en ? "Courses & Certifications" : "Cursos y certificaciones",
+          sub: en ? "SENA, Coursera, Cybersecurity & AI" : "SENA, Coursera, Ciberseguridad e IA",
+          tag: "#certificaciones",
+          keywords: "certifications certificaciones cursos coursera wifi ai",
+          run: () => navigateTo(`${homePrefix}#certificaciones`),
+        },
+        {
+          group: navGroup,
+          title: en ? "Layered Tech Stack" : "Stack técnico por capas",
+          sub: en ? "Frontend, Backend, IT/Security & AI" : "Frontend, Backend, TI/Seguridad e IA",
+          tag: "#competencias",
+          keywords: "stack skills competencias react node mysql",
+          run: () => navigateTo(`${homePrefix}#competencias`),
+        },
+        {
+          group: navGroup,
+          title: en ? "Contact & Direct Form" : "Contacto y Formulario Directo",
+          sub: en ? "Send a message, copy email or LinkedIn" : "Enviar mensaje, copiar correo o LinkedIn",
+          tag: "#contacto",
+          keywords: "contact contacto email correo formulario mensaje",
+          run: () => navigateTo(`${homePrefix}#contacto`),
+        },
+        {
+          group: actGroup,
+          title: en ? "Toggle Dark / Light Theme" : "Cambiar tema (Oscuro / Claro)",
+          sub: en ? "Switch color mode" : "Alternar modo de color",
+          tag: "Theme",
+          keywords: "theme tema dark light oscuro claro",
+          run: () => {
+            const nextTheme = document.body.classList.contains("light-mode") ? "dark" : "light";
+            applyTheme(nextTheme);
+            localStorage.setItem(THEME_KEY, nextTheme);
+          },
+        },
+        {
+          group: actGroup,
+          title: en ? "Switch Language (ES / EN)" : "Cambiar idioma (ES / EN)",
+          sub: en ? "Switch to Spanish" : "Cambiar a Inglés",
+          tag: currentLang.toUpperCase(),
+          keywords: "language idioma english spanish ingles español es en",
+          run: () => {
+            const nextLang = currentLang === "es" ? "en" : "es";
+            applyLanguage(nextLang);
+            localStorage.setItem(LANG_KEY, nextLang);
+          },
+        },
+        {
+          group: actGroup,
+          title: en ? "Copy Email Address" : "Copiar correo electrónico",
+          sub: "brayanrincon069@gmail.com",
+          tag: "Copy",
+          keywords: "copy copiar email correo gmail",
+          run: async () => {
+            const email = "brayanrincon069@gmail.com";
+            const prefix = currentLang === "en" ? "✓ Email copied: " : "✓ Correo copiado: ";
+            try {
+              await navigator.clipboard.writeText(email);
+            } catch {
+              /* noop */
+            }
+            showToast(prefix + email);
+          },
+        },
+        {
+          group: actGroup,
+          title: en ? "Download CV (PDF)" : "Descargar Hoja de Vida (PDF)",
+          sub: "Brayan_Alexander_Rincon_Martinez_CV.pdf",
+          tag: "PDF",
+          keywords: "cv resume hoja de vida pdf download descargar",
+          run: () => {
+            const a = document.createElement("a");
+            a.href = cvHref;
+            a.download = "Brayan_Alexander_Rincon_Martinez_CV.pdf";
+            a.click();
+          },
+        },
+        {
+          group: actGroup,
+          title: en ? "Open GitHub Profile" : "Abrir perfil de GitHub",
+          sub: "github.com/metalme",
+          tag: "↗",
+          keywords: "github repo code codigo metalme",
+          run: () => window.open("https://github.com/metalme", "_blank", "noopener,noreferrer"),
+        },
+        {
+          group: actGroup,
+          title: en ? "Open LinkedIn Profile" : "Abrir perfil de LinkedIn",
+          sub: "linkedin.com/in/brayan-rincon-tech",
+          tag: "↗",
+          keywords: "linkedin red perfil profesional",
+          run: () =>
+            window.open("https://www.linkedin.com/in/brayan-rincon-tech", "_blank", "noopener,noreferrer"),
+        },
+      ];
+
+      if (!isSubPage && document.getElementById("galleryOverlay")) {
+        list.splice(list.length - 2, 0, {
+          group: actGroup,
+          title: en ? "Open Project Gallery (6)" : "Abrir galería de proyecto (6)",
+          sub: "Conecta Emprendedores",
+          tag: "Gallery",
+          keywords: "gallery galeria fotos screenshots imagenes",
+          run: () => {
+            document.querySelector(".gallery-toggle")?.click();
+          },
+        });
+      }
+
+      return list;
+    }
+
+    function navigateTo(target) {
+      if (target.startsWith("#")) {
+        const el = document.querySelector(target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+      }
+      window.location.href = target;
+    }
+
+    function renderCommandList(query) {
+      const q = (query || "").trim().toLowerCase();
+      const commands = getCommands();
+      filteredActions = q
+        ? commands.filter((c) =>
+            `${c.title} ${c.sub} ${c.keywords} ${c.group}`.toLowerCase().includes(q)
+          )
+        : commands;
+
+      if (selectedIndex >= filteredActions.length) selectedIndex = 0;
+      cmdList.textContent = "";
+
+      if (filteredActions.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "cmd-empty";
+        empty.textContent =
+          currentLang === "en" ? "No matching commands found." : "No se encontraron resultados.";
+        cmdList.appendChild(empty);
+        return;
+      }
+
+      let lastGroup = "";
+      filteredActions.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const groupEl = document.createElement("li");
+          groupEl.className = "cmd-group-label";
+          groupEl.textContent = cmd.group;
+          cmdList.appendChild(groupEl);
+        }
+
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cmd-item${idx === selectedIndex ? " is-selected" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", String(idx === selectedIndex));
+
+        const main = document.createElement("span");
+        main.className = "cmd-item-main";
+        const title = document.createElement("span");
+        title.className = "cmd-item-title";
+        title.textContent = cmd.title;
+        const sub = document.createElement("span");
+        sub.className = "cmd-item-sub";
+        sub.textContent = cmd.sub;
+        main.append(title, sub);
+
+        const tag = document.createElement("span");
+        tag.className = "cmd-item-tag";
+        tag.textContent = cmd.tag;
+
+        btn.append(main, tag);
+        btn.addEventListener("mouseenter", () => {
+          selectedIndex = idx;
+          updateSelectedHighlight();
+        });
+        btn.addEventListener("click", () => executeCommand(idx));
+
+        li.appendChild(btn);
+        cmdList.appendChild(li);
+      });
+    }
+
+    function updateSelectedHighlight() {
+      const items = cmdList.querySelectorAll(".cmd-item");
+      items.forEach((item, i) => {
+        const active = i === selectedIndex;
+        item.classList.toggle("is-selected", active);
+        item.setAttribute("aria-selected", String(active));
+        if (active) item.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function isCmdOpen() {
+      return cmdOverlay.getAttribute("aria-hidden") === "false";
+    }
+
+    function openCmd() {
+      cmdOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      cmdInput.value = "";
+      selectedIndex = 0;
+      renderCommandList("");
+      requestAnimationFrame(() => cmdInput.focus());
+    }
+
+    function closeCmd() {
+      cmdOverlay.setAttribute("aria-hidden", "true");
+      const galleryOpen =
+        document.getElementById("galleryOverlay")?.getAttribute("aria-hidden") === "false";
+      if (!galleryOpen) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function executeCommand(idx) {
+      const action = filteredActions[idx];
+      if (!action) return;
+      closeCmd();
+      action.run();
+    }
+
+    cmdTriggers.forEach((btn) => btn.addEventListener("click", openCmd));
+    cmdEsc?.addEventListener("click", closeCmd);
+    cmdOverlay.addEventListener("click", (e) => {
+      if (e.target === cmdOverlay) closeCmd();
+    });
+
+    cmdInput.addEventListener("input", () => {
+      selectedIndex = 0;
+      renderCommandList(cmdInput.value);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (isCmdOpen()) closeCmd();
+        else openCmd();
+        return;
+      }
+
+      if (!isCmdOpen()) return;
+
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmd();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filteredActions.length > 0) {
+          selectedIndex = (selectedIndex + 1) % filteredActions.length;
+          updateSelectedHighlight();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filteredActions.length > 0) {
+          selectedIndex = (selectedIndex - 1 + filteredActions.length) % filteredActions.length;
+          updateSelectedHighlight();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeCommand(selectedIndex);
+      }
+    });
   }
 })();

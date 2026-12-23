@@ -14,7 +14,10 @@ Portafolio web personal de Brayan Alexander Rincón Martínez, Desarrollador de 
 - ⚙️ **Cómo construyo software y Stack por capas**: Flujo de ingeniería en 4 pasos y tecnologías organizadas en 4 dominios (Frontend & UI, Backend & Datos, Herramientas/TI/Seguridad, IA Aplicada).
 - 🏅 **Certificaciones filtrables**: Filtro interactivo por categoría (Todas, Desarrollo, Ciberseguridad, IA y Estrategia).
 - 🌳 **Página de Experiencias interactiva (`pages/experiencias.html`)**: Línea de tiempo animada con progreso al hacer scroll, habilidades transferibles, estado actual con barra de progreso e historial laboral completo.
-- 📬 **Sección de Contacto accionable**: Copiado de correo en un clic con notificación tipo toast, correo directo, LinkedIn, GitHub y descarga de CV en PDF.
+- ⌨️ **Paleta de comandos (`Ctrl + K` / `⌘K`)**: Buscador rápido para navegar a cualquier sección, cambiar tema/idioma, copiar el correo, abrir la galería o descargar el CV.
+- 🐙 **Repositorios vivos de GitHub**: Carga dinámica con caché temporal (`sessionStorage`) de los repositorios públicos desde `github.com/metalme`.
+- ⚡ **Rendimiento y SEO social**: Imágenes optimizadas en `.webp` (~95% menos peso), capturas limpias sin avisos de navegador y tarjeta Open Graph (`og-preview.png` 1200×630) para compartir en LinkedIn y WhatsApp.
+- 📬 **Contacto y formulario directo**: Formulario funcional sin backend (FormSubmit AJAX), copiado de correo en un clic con *toast*, correo directo, LinkedIn, GitHub y descarga de CV en PDF.
 
 ## Estructura
 
@@ -25,9 +28,9 @@ Portfolio/
 |   |   `-- Brayan Alexander Rincon Martinez.pdf
 |   |-- icons/
 |   `-- img/
-|       |-- brayan-hero.png
-|       |-- Recursos_Pagina (1-6).png
-|       `-- portfolio-reference.png
+|       |-- brayan-hero.webp
+|       |-- conecta-1.webp .. conecta-6.webp
+|       `-- og-preview.png
 |-- css/
 |   `-- styles.css
 |-- js/
